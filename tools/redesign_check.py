@@ -24,7 +24,7 @@ PAGE = str(ROOT / 'index.html')
 BASE = 'main'   # 글과 날짜를 견줄 기준 커밋. --base 로 바꾼다. 개편 전 마지막 커밋은 028db1a
 
 FIXED = "2026-11-20T09:00:00+09:00"   # 이때 주수는 6주 0일, 다음 일정까지 10일
-PANELS = ['timeline', 'leave', 'risk', 'why', 'weekly', 'meds', 'size', 'support', 'care', 'helper', 'album', 'hospital']
+PANELS = ['timeline', 'leave', 'risk', 'why', 'weekly', 'meds', 'size', 'food', 'support', 'care', 'helper', 'album', 'hospital']
 SCREENS = ['top'] + PANELS
 SIZES = {'phone': (390, 844), 'tablet': (1024, 768), 'pc': (1440, 900)}
 
@@ -447,7 +447,7 @@ def theme(pw, path):
 # ---------- 메뉴 ----------
 NAV = ['홈', '일정', '임신 중', '출산 준비', '사진']
 SUBS = {'plan': ['전체 일정', '휴가 계획'],
-        'preg': ['유산 위험', 'PGT-A 배아', '시기별 할 일', '약 안내', '아기 크기'],
+        'preg': ['유산 위험', 'PGT-A 배아', '시기별 할 일', '약 안내', '아기 크기', '입덧 음식'],
         'prep': ['지원금과 보험', '조리원과 어린이집', '산후도우미', '분만 병원']}
 FIRST = {'home': 'top', 'plan': 'timeline', 'preg': 'risk', 'prep': 'support', 'photo': 'album'}
 
@@ -905,7 +905,7 @@ def aria(pw, path):
         ids: [...document.querySelectorAll('.tabp')].map(x => x.id)}; }""")
     if r['n'] != 1 or r['off']:
         fails.append('h1 이 %d개이고 그중 %d개는 홈이 아닌 화면에서 읽히지 않는다 (하나가 늘 읽혀야 한다)' % (r['n'], r['off']))
-    want = {'nav-home': ['top'], 'nav-plan': ['timeline', 'leave'], 'nav-preg': ['risk', 'why', 'weekly', 'meds', 'size'],
+    want = {'nav-home': ['top'], 'nav-plan': ['timeline', 'leave'], 'nav-preg': ['risk', 'why', 'weekly', 'meds', 'size', 'food'],
             'nav-prep': ['support', 'care', 'helper', 'hospital'], 'nav-photo': ['album']}
     for tid, ctl in r['tabs']:
         if ctl.split() != want.get(tid):
@@ -1027,9 +1027,29 @@ JS_SIZE = """() => { const vis = e => !!e && !e.hidden && e.getClientRects().len
   const g = id => { const e = document.getElementById(id); return vis(e) ? tx(e) : null; };
   const uses = [...document.querySelectorAll('#top use, #size use')].map(u => u.getAttribute('href') || '');
   return {t: g('h-size-t'), d: g('h-size-d'), n: document.querySelectorAll('.sz-grid li').length,
-    cur: [...document.querySelectorAll('.sz-grid li.now')].map(tx), sym: document.querySelectorAll('symbol[id^="f-"]').length,
+    cur: [...document.querySelectorAll('.sz-grid li.now')].map(tx), sym: new Set([...document.querySelectorAll('#size .sz-grid use')].map(u => u.getAttribute('href'))).size,
     dead: uses.filter(h => !h || !document.getElementById(h.slice(1))).length,
     name: g('sz-n'), size: g('sz-d'), next: g('sz-nt'), meas: g('sz-meas'), k: g('sz-k')}; }"""
+
+
+@check('food')
+def food(pw, path):
+    """입덧 음식 화면. 먹을 수 있는 음식 7가지와 못 먹는 음식 3가지가 그림과 함께 나오고 좁은 폭에서 넘치지 않는다."""
+    fails = []
+    for size in ('phone', (320, 568), 'pc'):
+        p = open_page(pw, path, size=size, hash='food')
+        r = p.evaluate("""() => { const tx = e => e.textContent.replace(/\\s+/g, ' ').trim();
+          const uses = [...document.querySelectorAll('#food use')].map(u => u.getAttribute('href') || '');
+          return {ok: [...document.querySelectorAll('#fd-grid li')].map(tx), no: [...document.querySelectorAll('#fd-no li')].map(tx),
+            n: tx(document.getElementById('fd-n')), dead: uses.filter(h => !h || !document.getElementById(h.slice(1))).length,
+            over: [...document.querySelectorAll('#food li')].filter(l => l.scrollWidth > l.clientWidth + 1).length}; }""")
+        if r['ok'] != ['메밀국수', '콩비지', '아보카도 바나나 스무디', '짬뽕', '피자', '치킨', '튀긴 음식'] or r['n'] != '7가지':
+            fails.append('%s: 먹을 수 있는 음식이 %s (%s)' % (size, r['ok'], r['n']))
+        if r['no'] != ['고기 구이', '사골국', '갈비탕']:
+            fails.append('%s: 못 먹는 음식이 %s' % (size, r['no']))
+        if r['dead'] or r['over']:
+            fails.append('%s: 그림이 없는 칸 %d개, 글이 넘치는 칸 %d개' % (size, r['dead'], r['over']))
+    return fails
 
 
 @check('babysize')
