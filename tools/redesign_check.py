@@ -1034,17 +1034,17 @@ JS_SIZE = """() => { const vis = e => !!e && !e.hidden && e.getClientRects().len
 
 @check('food')
 def food(pw, path):
-    """입덧 음식 화면. 먹을 수 있는 음식 7가지와 못 먹는 음식 3가지가 그림과 함께 나오고 좁은 폭에서 넘치지 않는다."""
+    """입덧 음식 화면. 먹을 수 있는 음식 5가지, 중간 2가지, 못 먹는 음식 3가지가 그림과 함께 나오고 좁은 폭에서 넘치지 않는다."""
     fails = []
     for size in ('phone', (320, 568), 'pc'):
         p = open_page(pw, path, size=size, hash='food')
         r = p.evaluate("""() => { const tx = e => e.textContent.replace(/\\s+/g, ' ').trim();
           const uses = [...document.querySelectorAll('#food use')].map(u => u.getAttribute('href') || '');
-          return {ok: [...document.querySelectorAll('#fd-grid li')].map(tx), no: [...document.querySelectorAll('#fd-no li')].map(tx),
-            n: tx(document.getElementById('fd-n')), dead: uses.filter(h => !h || !document.getElementById(h.slice(1))).length,
+          return {ok: [...document.querySelectorAll('#fd-grid li')].map(tx), mid: [...document.querySelectorAll('#fd-mid li')].map(tx), no: [...document.querySelectorAll('#fd-no li')].map(tx),
+            n: ['fd-n1', 'fd-n2', 'fd-n3'].map(i => tx(document.getElementById(i))).join(' '), dead: uses.filter(h => !h || !document.getElementById(h.slice(1))).length,
             over: [...document.querySelectorAll('#food li')].filter(l => l.scrollWidth > l.clientWidth + 1).length}; }""")
-        if r['ok'] != ['메밀국수', '콩비지', '아보카도 바나나 스무디', '짬뽕', '피자', '치킨', '튀긴 음식'] or r['n'] != '7가지':
-            fails.append('%s: 먹을 수 있는 음식이 %s (%s)' % (size, r['ok'], r['n']))
+        if r['ok'] != ['메밀국수', '콩비지', '아보카도 바나나 스무디', '피자', '튀긴 음식'] or r['mid'] != ['치킨', '짬뽕'] or r['n'] != '5가지 2가지 3가지':
+            fails.append('%s: 먹을 수 있는 음식이 %s, 중간이 %s (%s)' % (size, r['ok'], r['mid'], r['n']))
         if r['no'] != ['고기 구이', '사골국', '갈비탕']:
             fails.append('%s: 못 먹는 음식이 %s' % (size, r['no']))
         if r['dead'] or r['over']:

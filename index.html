@@ -301,8 +301,13 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(min-width:560px){.sz-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}}
 @media(min-width:900px){.sz-now{max-width:520px}}
 /* 입덧 음식 — 위에 몇 가지인지와 고친 날, 아래에 음식 카드. 그림은 아기 크기의 과일 그림과 같은 방식(symbol f-이름)이다 */
-.fd-now{background:var(--hero);border-radius:var(--r-xl);padding:20px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 16px}
-.fd-k{font-size:15.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink2)}
+.fd-now{background:var(--hero);border-radius:var(--r-xl);padding:20px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 6px}
+.fd-sum{display:flex;flex-wrap:wrap;gap:6px 30px}
+.fd-sum>div{display:flex;flex-direction:column;min-width:0}
+.fd-k{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink2);word-break:keep-all}
+.fd-k::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--a-fill)}
+.fd-k.mid::before{background:var(--y)}
+.fd-k.no::before{background:var(--c)}
 .fd-n{display:block;font-size:36px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
 .fd-d{font-size:15.5px;line-height:1.5;font-weight:700;color:var(--ink2)}
 .fd-grid{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -311,6 +316,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .fd-grid b{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.03em;word-break:keep-all}
 @media(min-width:560px){.fd-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}}
 @media(min-width:900px){.fd-now{max-width:520px}}
+.fd-grid.mid .fd-ic{background:var(--y-bg)}
 .fd-grid.no li{background:var(--c-bg);box-shadow:none}
 .fd-grid.no .fd-ic{background:var(--card)}
 .fdefs{position:absolute;width:0;height:0;overflow:hidden}
@@ -1883,15 +1889,22 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
 
 <section class="panel tabp" id="food" role="tabpanel" aria-labelledby="tab-food" tabindex="0" hidden>
   <h2>입덧 음식</h2>
-  <p class="sec-desc">아내가 입덧 중에도 꾸준히 먹을 수 있는 음식과 못 먹는 음식을 모아 두었으니 끼니를 챙기거나 음식을 사 가실 때 여기서 고르시면 됩니다. 먹을 수 있는 음식이 새로 생기거나 못 먹게 되는 음식이 있으면 이 목록을 계속 고쳐 나갑니다.</p>
+  <p class="sec-desc">아내가 입덧 중에도 꾸준히 먹을 수 있는 음식, 중간인 음식, 못 먹는 음식을 나누어 모아 두었으니 끼니를 챙기거나 음식을 사 가실 때 여기서 고르시면 됩니다. 먹을 수 있는 음식이 새로 생기거나 못 먹게 되는 음식이 있으면 이 목록을 계속 고쳐 나갑니다.</p>
   <div class="fd-now">
-    <span class="fd-k">지금 먹을 수 있는 음식</span>
-    <b class="fd-n" id="fd-n"></b>
+    <div class="fd-sum">
+      <div><span class="fd-k">먹을 수 있음</span><b class="fd-n" id="fd-n1"></b></div>
+      <div><span class="fd-k mid">중간</span><b class="fd-n" id="fd-n2"></b></div>
+      <div><span class="fd-k no">못 먹음</span><b class="fd-n" id="fd-n3"></b></div>
+    </div>
     <span class="fd-d" id="fd-d"></span>
   </div>
+  <h3>꾸준히 먹을 수 있는 음식</h3>
   <ul class="fd-grid" id="fd-grid"></ul>
+  <h3>중간인 음식</h3>
+  <p class="sz-note">꾸준히 먹을 수 있는 음식과 못 먹는 음식의 중간이라 사 가시기 전에 한 번 물어보시면 됩니다.</p>
+  <ul class="fd-grid mid" id="fd-mid"></ul>
   <h3>못 먹는 음식</h3>
-  <p class="sz-note">고기는 구운 것을 못 드시지만 치킨은 드실 수 있습니다. 음식을 사 가실 때는 아래 음식을 피해 주시면 됩니다.</p>
+  <p class="sz-note">고기는 구운 것을 못 드시니 음식을 사 가실 때는 아래 음식을 피해 주시면 됩니다.</p>
   <ul class="fd-grid no" id="fd-no"></ul>
 </section>
 
@@ -4091,15 +4104,15 @@ function renderSize(){
   });
 }
 
-/* 입덧 음식 — FOOD 는 아내가 입덧 중에도 꾸준히 먹을 수 있는 음식, FOOD_NO 는 못 먹는 음식. [그림 이름, 음식]
+/* 입덧 음식 — FOOD 는 아내가 입덧 중에도 꾸준히 먹을 수 있는 음식, FOOD_MID 는 그 중간, FOOD_NO 는 못 먹는 음식. [그림 이름, 음식]
    음식이 바뀌면 그 줄을 더하거나 지우거나 다른 배열로 옮긴다. 고친 날은 FOOD_D 에 적는다.
    그림은 본문 끝 svg 의 symbol(f-이름)에 있고 새 음식에는 그림을 하나 더 그린다 */
-var FOOD=[['soba','메밀국수'],['biji','콩비지'],['smoothie','아보카도 바나나 스무디'],['jjamppong','짬뽕'],
-  ['pizza','피자'],['chicken','치킨'],['fried','튀긴 음식']];
+var FOOD=[['soba','메밀국수'],['biji','콩비지'],['smoothie','아보카도 바나나 스무디'],['pizza','피자'],['fried','튀긴 음식']];
+var FOOD_MID=[['chicken','치킨'],['jjamppong','짬뽕']];
 var FOOD_NO=[['meat','고기 구이'],['sagol','사골국'],['galbitang','갈비탕']];
 var FOOD_D='2026-11-28';
 function renderFood(){
-  [['#fd-grid',FOOD],['#fd-no',FOOD_NO]].forEach(function(r){
+  [['#fd-grid',FOOD],['#fd-mid',FOOD_MID],['#fd-no',FOOD_NO]].forEach(function(r){
     var ul=$(r[0]); ul.textContent='';
     r[1].forEach(function(x){
       var li=document.createElement('li'), ic=document.createElement('span'), nm=document.createElement('b');
@@ -4107,7 +4120,7 @@ function renderFood(){
       li.appendChild(ic); li.appendChild(nm); ul.appendChild(li);
     });
   });
-  $('#fd-n').textContent=FOOD.length+'가지';
+  $('#fd-n1').textContent=FOOD.length+'가지'; $('#fd-n2').textContent=FOOD_MID.length+'가지'; $('#fd-n3').textContent=FOOD_NO.length+'가지';
   var d=pd(FOOD_D), g=d?ga(d):null;
   $('#fd-d').textContent=d?'마지막으로 고친 날은 '+md(d)+'('+g.w+'주 '+g.d+'일)입니다':'';
 }
