@@ -1111,6 +1111,60 @@ def babysize(pw, path):
     return fails
 
 
+# ---------- 육촌 찰콩이 ----------
+JS_CZ = """() => { const t = id => document.getElementById(id).textContent;
+  return {ga: t('cz-ga'), due: t('cz-due'), our: t('cz-our'), same: document.getElementById('cz-same').hidden ? null : t('cz-same'),
+    imgs: [...document.querySelectorAll('#cz-ph img')].map(i => i.getAttribute('src'))}; }"""
+JS_DLG = "() => [document.getElementById('al-dt').textContent, document.getElementById('al-dc').textContent]"
+
+
+@check('cousin')
+def cousin(pw, path):
+    """사진과 영상 화면 맨 아래 찰콩이 칸. 주수가 날짜를 따라가고 크게 보기는 찰콩이 사진 3장 안에서만 넘어간다."""
+    fails = []
+    # 오늘(두 분의 아기 6주 0일, 찰콩이 27주)
+    p = open_page(pw, path, size='phone', hash='cousin')
+    c = p.evaluate(JS_CZ)
+    if (c['ga'], c['due'], c['our']) != ('지금 27주', '2027년 2월 예정', '지금 6주 0일'):
+        fails.append('11월 20일: 찰콩이 칸이 %s' % [c['ga'], c['due'], c['our']])
+    if c['same'] != '두 분의 아기는 2027년 4월 6일에 사진 속 찰콩이와 같은 25주 4일이 됩니다.':
+        fails.append('같은 주수가 되는 날 줄이 「%s」' % c['same'])
+    if len(c['imgs']) != 3 or any(not (ROOT / s).exists() for s in c['imgs']):
+        fails.append('찰콩이 사진 %s' % c['imgs'])
+    p.locator('#cz-ph .al-th').first.click()
+    p.wait_for_timeout(150)
+    seen = []
+    for _ in range(4):
+        seen.append(p.evaluate(JS_DLG))
+        p.click('#al-next')
+        p.wait_for_timeout(60)
+    if [s[1] for s in seen] != ['1 / 3', '2 / 3', '3 / 3', '1 / 3'] or any('찰콩이' not in s[0] for s in seen):
+        fails.append('찰콩이 사진 크게 보기가 3장 안에서 돌지 않는다 %s' % seen)
+    p.click('#al-x')
+    # 두 분의 아기 사진에서 넘기면 찰콩이 사진이 나오지 않는다
+    p.locator('#al-list .al-th').first.click()
+    p.wait_for_timeout(150)
+    n = int(p.evaluate(JS_DLG)[1].split('/')[1])
+    for _ in range(n + 1):
+        t = p.evaluate(JS_DLG)
+        if '찰콩이' in t[0]:
+            fails.append('두 분의 아기 사진을 넘기다 찰콩이 사진이 나온다 (%s)' % t[1])
+            break
+        p.click('#al-next')
+        p.wait_for_timeout(60)
+    fails += ['오류 %s' % e[:120] for e in p.rd_errors]
+    # 찰콩이 예정일이 지나면 「지금 몇 주」를 내리고, 두 분의 아기가 25주 4일을 지나면 그 줄을 숨긴다
+    for when, want in (('2027-03-01T09:00:00+09:00', ('2027년 2월 예정', '', '지금 20주 3일', True)),
+                       ('2027-04-07T09:00:00+09:00', ('2027년 2월 예정', '', '지금 25주 5일', False))):
+        p = open_page(pw, path, size='phone', when=when, hash='cousin')
+        c = p.evaluate(JS_CZ)
+        got = (c['ga'], c['due'], c['our'], c['same'] is not None)
+        if got != want:
+            fails.append('%s: 찰콩이 칸이 %s (기대 %s)' % (when[:10], got, want))
+        fails += ['%s: 오류 %s' % (when[:10], e[:120]) for e in p.rd_errors]
+    return fails
+
+
 def main():
     global BASE
     ap = argparse.ArgumentParser(description='디자인 개편 확인 도구')
