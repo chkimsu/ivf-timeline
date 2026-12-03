@@ -14,6 +14,7 @@
 import argparse
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 
@@ -1114,32 +1115,46 @@ def babysize(pw, path):
 # ---------- 육촌 찰콩이 ----------
 JS_CZ = """() => { const t = id => document.getElementById(id).textContent;
   return {ga: t('cz-ga'), due: t('cz-due'), our: t('cz-our'), same: document.getElementById('cz-same').hidden ? null : t('cz-same'),
-    imgs: [...document.querySelectorAll('#cz-ph img')].map(i => i.getAttribute('src'))}; }"""
+    imgs: [...document.querySelectorAll('#cz-c img')].map(i => i.getAttribute('src')),
+    vids: [...document.querySelectorAll('#cz-v .al-th')].map(b => [b.querySelector('img').getAttribute('src'), (b.querySelector('.al-vb') || {}).textContent || ''])}; }"""
 JS_DLG = "() => [document.getElementById('al-dt').textContent, document.getElementById('al-dc').textContent]"
 
 
 @check('cousin')
 def cousin(pw, path):
-    """사진과 영상 화면 맨 아래 찰콩이 칸. 주수가 날짜를 따라가고 크게 보기는 찰콩이 사진 3장 안에서만 넘어간다."""
+    """사진과 영상 화면 맨 아래 찰콩이 칸. 주수가 날짜를 따라가고 크게 보기는 찰콩이 영상 1개와 사진 3장 안에서만 넘어간다."""
     fails = []
-    # 오늘(두 분의 아기 6주 0일, 찰콩이 27주)
+    # 오늘(두 분의 아기 6주 0일, 찰콩이 27주 6일)
     p = open_page(pw, path, size='phone', hash='cousin')
     c = p.evaluate(JS_CZ)
-    if (c['ga'], c['due'], c['our']) != ('지금 27주', '2027년 2월 예정', '지금 6주 0일'):
+    if (c['ga'], c['due'], c['our']) != ('지금 27주 6일', '2027년 2월 13일 예정', '지금 6주 0일'):
         fails.append('11월 20일: 찰콩이 칸이 %s' % [c['ga'], c['due'], c['our']])
     if c['same'] != '두 분의 아기는 2027년 4월 6일에 사진 속 찰콩이와 같은 25주 4일이 됩니다.':
         fails.append('같은 주수가 되는 날 줄이 「%s」' % c['same'])
     if len(c['imgs']) != 3 or any(not (ROOT / s).exists() for s in c['imgs']):
         fails.append('찰콩이 사진 %s' % c['imgs'])
+    if c['vids'] != [['album/th/cousin-chalkong-4.jpg', '영상 8:25']] or not (ROOT / 'album/cousin-chalkong-4.mp4').exists():
+        fails.append('찰콩이 영상 %s' % c['vids'])
+    # 공개 영상은 원본 화면 위쪽의 이름 띠를 잘라 낸 사본이다. 크기가 1254x850 이 아니거나 소리가 붙어 있으면 원본을 잘못 올린 것이다
+    if shutil.which('ffprobe'):
+        info = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height', '-of', 'csv=p=0',
+                               str(ROOT / 'album/cousin-chalkong-4.mp4')], capture_output=True, text=True).stdout.split()
+        if info != ['video,1254,850']:
+            fails.append('찰콩이 공개 영상이 이름 띠를 잘라 낸 사본이 아니다 %s' % info)
     p.locator('#cz-ph .al-th').first.click()
     p.wait_for_timeout(150)
     seen = []
-    for _ in range(4):
-        seen.append(p.evaluate(JS_DLG))
+    for _ in range(5):
+        seen.append(p.evaluate(JS_DLG) + [p.evaluate("() => { const v = document.querySelector('#al-dlg video'); return v ? v.getAttribute('src') : null; }"),
+                                          p.evaluate("() => document.getElementById('al-dlg').textContent.includes('25주 4일에 찍은 ' + (document.querySelector('#al-dlg video') ? '영상' : '사진'))")])
         p.click('#al-next')
         p.wait_for_timeout(60)
-    if [s[1] for s in seen] != ['1 / 3', '2 / 3', '3 / 3', '1 / 3'] or any('찰콩이' not in s[0] for s in seen):
-        fails.append('찰콩이 사진 크게 보기가 3장 안에서 돌지 않는다 %s' % seen)
+    if [s[1] for s in seen] != ['1 / 4', '2 / 4', '3 / 4', '4 / 4', '1 / 4'] or any('찰콩이' not in s[0] for s in seen):
+        fails.append('찰콩이 크게 보기가 영상 1개와 사진 3장 안에서 돌지 않는다 %s' % seen)
+    if [s[2] for s in seen] != ['album/cousin-chalkong-4.mp4', None, None, None, 'album/cousin-chalkong-4.mp4']:
+        fails.append('찰콩이 크게 보기의 영상 자리가 %s' % [s[2] for s in seen])
+    if not all(s[3] for s in seen):
+        fails.append('찰콩이 크게 보기의 「25주 4일에 찍은 영상/사진」 줄이 맞지 않는다 %s' % [s[3] for s in seen])
     p.click('#al-x')
     # 두 분의 아기 사진에서 넘기면 찰콩이 사진이 나오지 않는다
     p.locator('#al-list .al-th').first.click()
@@ -1154,8 +1169,8 @@ def cousin(pw, path):
         p.wait_for_timeout(60)
     fails += ['오류 %s' % e[:120] for e in p.rd_errors]
     # 찰콩이 예정일이 지나면 「지금 몇 주」를 내리고, 두 분의 아기가 25주 4일을 지나면 그 줄을 숨긴다
-    for when, want in (('2027-03-01T09:00:00+09:00', ('2027년 2월 예정', '', '지금 20주 3일', True)),
-                       ('2027-04-07T09:00:00+09:00', ('2027년 2월 예정', '', '지금 25주 5일', False))):
+    for when, want in (('2027-03-01T09:00:00+09:00', ('2027년 2월 13일 예정', '', '지금 20주 3일', True)),
+                       ('2027-04-07T09:00:00+09:00', ('2027년 2월 13일 예정', '', '지금 25주 5일', False))):
         p = open_page(pw, path, size='phone', when=when, hash='cousin')
         c = p.evaluate(JS_CZ)
         got = (c['ga'], c['due'], c['our'], c['same'] is not None)

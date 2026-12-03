@@ -761,24 +761,27 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
 .al-vb{position:absolute;left:10px;bottom:10px;padding:3px 11px;border-radius:var(--r-pill);background:var(--ink);color:var(--card);font-size:13.5px;font-weight:750}
 .al-empty{font-size:16px;color:var(--ink2);margin:0;padding:24px 0}
 /* 육촌 찰콩이 — 사진과 영상 화면 맨 아래 칸. 두 분의 아기 사진 목록과 섞이지 않게 따로 둔다 */
-.cz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:34px;align-items:center;background:var(--hero);border-radius:var(--r-xl);padding:28px 30px}
+.cz{background:var(--hero);border-radius:var(--r-xl);padding:28px 30px}
+.cz-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:34px;align-items:center}
 .cz p{font-size:16.5px;line-height:1.85;margin:0 0 12px}
-.cz-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}
+.cz p:last-child{margin-bottom:0}
+.cz-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .cz-b{min-width:0;border-radius:var(--r-md);padding:12px 18px 13px;background:var(--card);background:color-mix(in srgb,var(--card) 66%,transparent)}
 .cz-b small{display:block;font-size:14.5px;font-weight:700;line-height:1.5;color:var(--ink2)}
 .cz-b b{display:block;font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.03em;word-break:keep-all}
 .cz-b span{display:block;font-size:14.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
 .cz-b span:empty,.cz-same[hidden]{display:none}
 .cz p.cz-same{font-size:15.5px;line-height:1.7;color:var(--ink2);margin:14px 2px 0}
-.cz-ph{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:3/2}
+/* 왼쪽 칸은 영상, 오른쪽 칸은 사진 3장(큰 1장과 작은 2장). 두 칸 모두 가로 3 세로 2 */
+.cz-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.cz-v,.cz-c{display:grid;gap:10px;aspect-ratio:3/2;min-width:0}
+.cz-c{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
 .cz-ph .al-th{aspect-ratio:auto;height:100%;min-height:0}
-.cz-ph .al-th:first-child{grid-row:span 2}
+.cz-c .al-th:first-child{grid-row:span 2}
 .cz-ph .al-th img{object-fit:cover}
-.cz-ph .al-th:nth-child(3) img{object-position:50% 75%}
-@media(max-width:900px){.cz{grid-template-columns:1fr;gap:20px;padding:22px 20px}
-  .cz-ph{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto;width:100%;max-width:520px;margin:0 auto}
-  .cz-ph .al-th{aspect-ratio:1/1;height:auto}
-  .cz-ph .al-th:first-child{grid-row:auto;grid-column:span 2}}
+.cz-c .al-th:nth-child(3) img{object-position:50% 75%}
+@media(max-width:900px){.cz{padding:22px 20px}.cz-txt{grid-template-columns:1fr;gap:18px}
+  .cz-ph{grid-template-columns:1fr;gap:10px;max-width:520px;margin:20px auto 0}}
 @media(max-width:760px){.al-item{grid-template-columns:1fr;gap:14px;padding:20px 18px 20px}.al-item+.al-item{margin-top:12px}.al-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.al-ga{margin-top:6px}}
 .al-dlg{padding:0;border:0;border-radius:var(--r-lg);background:var(--card);color:var(--ink);width:min(1180px,96vw);max-width:96vw;max-height:94vh;overflow:hidden}
 .al-dlg[open]{display:flex;flex-direction:column}
@@ -2487,22 +2490,26 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
 
 <section class="panel tabp" id="album" role="tabpanel" aria-labelledby="nav-photo" tabindex="0" hidden>
   <h2>사진과 영상</h2>
-  <p class="sec-desc">병원에서 받은 사진, 집에서 찍은 사진, 초음파 영상을 날짜별로 한곳에 모읍니다. 가장 최근 것이 맨 위에 옵니다. 사진을 누르면 크게 볼 수 있습니다. 맨 아래에는 다섯 달쯤 먼저 태어나는 <a href="#cousin">육촌 찰콩이의 입체초음파</a> 사진도 올려 두었습니다.</p>
+  <p class="sec-desc">병원에서 받은 사진, 집에서 찍은 사진, 초음파 영상을 날짜별로 한곳에 모읍니다. 가장 최근 것이 맨 위에 옵니다. 사진을 누르면 크게 볼 수 있습니다. 맨 아래에는 다섯 달쯤 먼저 태어나는 <a href="#cousin">육촌 찰콩이의 입체초음파</a> 영상과 사진도 올려 두었습니다.</p>
   <div class="al-bar" id="al-bar" role="group" aria-label="종류별로 보기"></div>
   <div class="al-list" id="al-list"></div>
 
   <h3 id="cousin">육촌 찰콩이의 입체초음파</h3>
   <div class="cz">
     <div class="cz-txt">
-      <p>찰콩이는 예비 아빠의 사촌누나 배 속에서 자라고 있는 아들의 태명입니다. 출산 예정일이 2027년 2월이라 두 분의 아기에게는 다섯 달쯤 먼저 태어나는 육촌이 됩니다.</p>
-      <p>사진 3장은 임신 25주 4일에 찍은 입체초음파(아기의 얼굴과 몸을 입체로 보여 주는 초음파)인데 눈을 감은 얼굴과 볼에 댄 손, 입가에 가져간 손가락까지 또렷하게 보입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
-      <div class="cz-two">
-        <div class="cz-b"><small>찰콩이</small><b id="cz-ga"></b><span id="cz-due"></span></div>
-        <div class="cz-b"><small>두 분의 아기</small><b id="cz-our"></b><span id="cz-ourdue"></span></div>
+      <div class="cz-say">
+        <p>찰콩이는 예비 아빠의 사촌누나 배 속에서 자라고 있는 딸의 태명입니다. 출산 예정일이 2027년 2월 13일이라 두 분의 아기에게는 다섯 달쯤 먼저 태어나는 육촌이 됩니다.</p>
+        <p>영상과 사진 3장은 임신 25주 4일에 찍은 입체초음파(아기의 얼굴과 몸을 입체로 보여 주는 초음파)인데 눈을 감은 얼굴과 볼에 댄 손, 입가에 가져간 손가락까지 또렷하게 보입니다. 영상은 8분 25초 길이로 입체 화면 사이사이에 흑백 초음파 화면이 섞여 있고 소리는 없습니다. 영상과 사진을 누르면 크게 볼 수 있습니다.</p>
       </div>
-      <p class="cz-same" id="cz-same" hidden></p>
+      <div class="cz-num">
+        <div class="cz-two">
+          <div class="cz-b"><small>찰콩이</small><b id="cz-ga"></b><span id="cz-due"></span></div>
+          <div class="cz-b"><small>두 분의 아기</small><b id="cz-our"></b><span id="cz-ourdue"></span></div>
+        </div>
+        <p class="cz-same" id="cz-same" hidden></p>
+      </div>
     </div>
-    <div class="cz-ph" id="cz-ph"></div>
+    <div class="cz-ph" id="cz-ph"><div class="cz-v" id="cz-v"></div><div class="cz-c" id="cz-c"></div></div>
   </div>
   <p class="meta">올리기 전에 찍은 기기, 시각, 위치 같은 사진 속 정보는 지웠습니다. 병원 서류가 함께 찍힌 사진은 서류가 보이지 않게 잘라 냈습니다.</p>
 </section>
@@ -4160,35 +4167,41 @@ var ALBUM=/*ALBUM*/[
 {"d": "2026-11-16", "k": "초음파", "t": "첫 초음파", "n": "첫 초음파 날 받은 질 초음파 사진입니다. 자궁 가운데의 검은 타원이 아기집이고 그 안 왼쪽 위의 하얀 동그라미가 난황(아기 영양주머니)입니다. 아기는 아직 안 보이는 주수라고 했습니다. 인쇄지 위쪽의 이름과 생년월일은 잘라 냈습니다.", "m": [{"f": "album/2026-11-16-us-1.jpg", "th": "album/th/2026-11-16-us-1.jpg", "w": 1600, "h": 966, "alt": "첫 초음파 흑백 사진. 가운데 자궁 안에 검은 타원 모양 아기집이 있고 그 안 왼쪽 위에 작고 하얀 동그라미인 난황이 보입니다."}]},
 {"d": "2026-11-30", "k": "초음파", "t": "심장박동 초음파", "n": "7주 3일에 본 질 초음파 화면을 찍었습니다. 사진은 아기집과 아기의 크기를 측정한 화면이고 왼쪽 아래 숫자는 아기집(GS) 2.93cm, 아기 길이(CRL) 1.42cm로 둘 다 7주 5일 크기라는 뜻입니다. 화면의 예정일 7월 14일은 크기로 계산한 날이고 임신확인서의 예정일은 7월 16일입니다. 영상에서 깜빡이는 것이 아기 심장이고 심장 소리 대신 화면의 파형으로 측정해서 1분에 158번 뛰었습니다. 영상에는 초음파를 보며 해 주신 설명(심장박동, 난황, 양막, 탯줄)이 함께 들립니다. 화면 위쪽의 이름과 생년월일, 환자 번호는 잘라 냈습니다.", "m": [{"f": "album/2026-11-30-us-1.jpg", "th": "album/th/2026-11-30-us-1.jpg", "w": 1160, "h": 760, "alt": "심장박동 초음파 화면 사진. 왼쪽은 아기집과 그 안의 아기, 오른쪽은 아기 길이를 측정하는 화면이고 왼쪽 아래에 아기집 2.93cm, 아기 길이 1.42cm, 7주 5일이 적혀 있습니다."}, {"f": "album/2026-11-30-us-2.mp4", "th": "album/th/2026-11-30-us-2.jpg", "w": 1280, "h": 654, "v": 1, "dur": 54, "alt": "심장박동 초음파 화면을 찍은 영상. 아기집 안의 아기를 가까이 보여 주고 심장박동 파형을 측정하는 장면이 이어지며 초음파를 보며 해 주신 설명이 들립니다."}]}
 ]/*/ALBUM*/;
-/* 육촌 찰콩이 — 예비 아빠의 사촌누나네 아기. 사진에 찍힌 예정일로 지금 주수를 계산하되 화면에는 주 단위와 예정 달만 적는다.
-   shot 은 사진을 찍은 주수와 일. 태어났다는 소식을 들으면 사진과 영상 화면의 이 칸 글을 고친다 */
-var CZ={edd:'2027-02-13',shot:[25,4],t:'육촌 찰콩이의 입체초음파',sub:'임신 25주 4일에 찍은 사진',
-  n:'예비 아빠의 사촌누나 배 속에서 자라고 있는 아들 찰콩이의 입체초음파입니다. 두 분의 아기와는 육촌 사이입니다.',
-  m:[{f:'album/cousin-chalkong-1.jpg',th:'album/th/cousin-chalkong-1.jpg',w:550,h:542,alt:'찰콩이 입체초음파 사진. 눈을 감은 얼굴 옆으로 손을 볼에 대고 있습니다.'},
+/* 육촌 찰콩이 — 예비 아빠의 사촌누나네 딸. 예정일(edd)로 지금 주수를 계산한다. shot 은 영상과 사진을 찍은 주수와 일.
+   m 은 영상을 먼저, 사진을 그다음에 둔다. 영상은 화면 위쪽의 이름, 생년월일, 환자 번호, 병원 이름 띠를 잘라 낸 사본이다.
+   m 의 n 은 크게 보기 창 아래에 그 영상이나 사진에만 붙는 설명이고 없으면 CZ.n 을 쓴다.
+   태어났다는 소식을 들으면 사진과 영상 화면의 이 칸 글을 고친다 */
+var CZ={edd:'2027-02-13',shot:[25,4],t:'육촌 찰콩이의 입체초음파',
+  n:'예비 아빠의 사촌누나 배 속에서 자라고 있는 딸 찰콩이의 입체초음파입니다. 두 분의 아기와는 육촌 사이입니다.',
+  m:[{f:'album/cousin-chalkong-4.mp4',th:'album/th/cousin-chalkong-4.jpg',w:1254,h:850,v:1,dur:505,n:'예비 아빠의 사촌누나 배 속에서 자라고 있는 딸 찰콩이의 입체초음파 영상입니다. 8분 25초 길이에 소리는 없고, 화면 위쪽에 찍혀 있던 이름과 생년월일은 잘라 내고 올렸습니다.',alt:'찰콩이 입체초음파 화면을 찍은 영상. 눈을 감은 얼굴을 여러 방향에서 보여 주고 사이사이에 흑백 초음파 화면이 나옵니다.'},
+     {f:'album/cousin-chalkong-1.jpg',th:'album/th/cousin-chalkong-1.jpg',w:550,h:542,alt:'찰콩이 입체초음파 사진. 눈을 감은 얼굴 옆으로 손을 볼에 대고 있습니다.'},
      {f:'album/cousin-chalkong-2.jpg',th:'album/th/cousin-chalkong-2.jpg',w:762,h:702,alt:'찰콩이 입체초음파 사진. 눈을 감은 얼굴을 앞에서 본 모습으로 코와 입이 또렷합니다.'},
      {f:'album/cousin-chalkong-3.jpg',th:'album/th/cousin-chalkong-3.jpg',w:660,h:745,alt:'찰콩이 입체초음파 사진. 손가락을 입가에 가져간 모습입니다.'}]};
 var AL_ORDER=['배아','테스트기','피검사','초음파','입체초음파','영상','태동','만삭','출산','아기','기타'];
 var alFilter='전체', alFlat=[], alIdx=0;
 function mmss(s){s=Math.round(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 function alDay(d){return md(d)+' ('+WD[d.getDay()]+')'}
-/* 찰콩이 칸의 주수와 사진. 사진은 크게 보기 창을 같이 쓰되 g 를 따로 주어 두 분의 아기 사진과 이어 넘어가지 않게 한다 */
+/* 찰콩이 칸의 주수, 영상, 사진. 크게 보기 창을 같이 쓰되 g 를 따로 주어 두 분의 아기 사진과 이어 넘어가지 않게 한다 */
 function renderCousin(){
-  var box=$('#cz-ph'); if(!box) return;
+  var vb=$('#cz-v'), cb=$('#cz-c'); if(!vb||!cb) return;
   var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), e=pd(CZ.edd);
-  function due(d){ return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 예정'; }
-  var w=Math.floor((280-days(today,e))/7), g=ga(today), ours=g.n>=0&&g.w<40;
-  $('#cz-ga').textContent=w<40?'지금 '+w+'주':due(e); $('#cz-due').textContent=w<40?due(e):'';
+  function due(d){ return d.getFullYear()+'년 '+md(d)+' 예정'; }
+  /* 예정일이 지나면 「지금 몇 주 며칠」을 내리고 예정일만 남긴다 */
+  var n=280-days(today,e), g=ga(today), ours=g.n>=0&&g.w<40;
+  $('#cz-ga').textContent=n<280?'지금 '+Math.floor(n/7)+'주 '+(n%7)+'일':due(e); $('#cz-due').textContent=n<280?due(e):'';
   $('#cz-our').textContent=ours?'지금 '+g.w+'주 '+g.d+'일':due(EDD); $('#cz-ourdue').textContent=ours?due(EDD):'';
-  var same=wk(CZ.shot[0],CZ.shot[1]), s=$('#cz-same');
+  var same=wk(CZ.shot[0],CZ.shot[1]), s=$('#cz-same'), when='임신 '+CZ.shot[0]+'주 '+CZ.shot[1]+'일에 찍은 ';
   s.hidden=same<=today;
   s.textContent='두 분의 아기는 '+same.getFullYear()+'년 '+md(same)+'에 사진 속 찰콩이와 같은 '+CZ.shot[0]+'주 '+CZ.shot[1]+'일이 됩니다.';
-  box.textContent='';
-  CZ.m.forEach(function(m,j){
-    var idx=alFlat.length; alFlat.push({it:CZ,m:m,d:null,g:'cz',sub:CZ.sub});
+  vb.textContent=''; cb.textContent=''; var cnt={v:0,p:0};
+  CZ.m.forEach(function(m){
+    var idx=alFlat.length, kind=m.v?'영상':'사진', no=m.v?++cnt.v:++cnt.p; alFlat.push({it:CZ,m:m,d:null,g:'cz',sub:when+kind});
     var b=document.createElement('button'); b.type='button'; b.className='al-th';
-    b.setAttribute('aria-label','사진 '+(j+1)+' 크게 보기. '+CZ.t);
+    b.setAttribute('aria-label',kind+' '+no+' 크게 보기. '+CZ.t);
     var im=document.createElement('img'); im.src=m.th; im.alt=m.alt; im.loading='lazy'; im.decoding='async'; im.draggable=false;
-    b.appendChild(im); b.addEventListener('click',function(){ alOpen(idx); }); box.appendChild(b);
+    b.appendChild(im);
+    if(m.v){ var t=document.createElement('span'); t.className='al-vb'; t.textContent='영상 '+mmss(m.dur); b.appendChild(t); }
+    b.addEventListener('click',function(){ alOpen(idx); }); (m.v?vb:cb).appendChild(b);
   });
 }
 function renderAlbum(){
@@ -4250,7 +4263,7 @@ function alShow(i){
   var box=$('#al-dm'); box.textContent='';
   if(m.v){ var v=document.createElement('video'); v.controls=true; v.setAttribute('playsinline',''); v.preload='metadata'; if(m.th) v.poster=m.th; v.src=m.f; box.appendChild(v); }
   else { var im=document.createElement('img'); im.src=m.f; im.alt=m.alt||it.t; im.draggable=false; box.appendChild(im); }
-  $('#al-dn').textContent=it.n||'';
+  $('#al-dn').textContent=m.n||it.n||'';
   var o=$('#al-o'); o.href=m.f; o.textContent=m.v?'영상 파일 열기':'원본 크기로 열기';
   var one=grp.length<2; $('#al-prev').disabled=one; $('#al-next').disabled=one;
 }
