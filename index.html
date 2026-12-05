@@ -90,11 +90,39 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
 
 h1{font-size:clamp(27px,2.6vw,38px);line-height:1.14;letter-spacing:-.032em;font-weight:800;margin:0 0 13px;text-wrap:balance}
 /* 화면 밝기 단추 — 알약 두 칸. PC 는 위쪽 띠에, 휴대폰은 홈 맨 위에 있다 */
-.theme{display:inline-flex;flex:none;background:var(--sunk);border-radius:var(--r-pill);padding:3px}
-.theme-b{appearance:none;-webkit-appearance:none;font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;color:var(--ink2);
-  background:none;border:0;border-radius:var(--r-pill);padding:8px 15px;min-height:40px;cursor:pointer}
-.theme-b:hover{color:var(--a)}
+.theme,.view-sw{display:inline-flex;flex:none;background:var(--sunk);border-radius:var(--r-pill);padding:3px}
+.theme-b,.view-b{appearance:none;-webkit-appearance:none;font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;color:var(--ink2);
+  background:none;border:0;border-radius:var(--r-pill);padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.theme-b:hover,.view-b:hover{color:var(--a)}
 .theme-b[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(120,80,40,.16)}
+.view-b[aria-pressed="true"]{background:var(--a-bg);color:var(--a);font-weight:800;box-shadow:0 1px 3px rgba(120,80,40,.12)}
+.nav-ctrls{display:none;align-items:center;gap:8px;margin-left:10px}
+.home-ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mob-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 6px}
+.mob-bar-l{font-size:13.5px;font-weight:700;color:var(--ink3)}
+/* 보기 모드 — 기본(가족 보기)에서는 부부 전용 화면·항목을 숨긴다 */
+:root[data-view="family"] [data-only="couple"]{display:none!important}
+:root[data-view="all"] [data-only="family"]{display:none!important}
+/* 홈 가족 바로가기 카드 */
+.home-quick{display:grid;grid-template-columns:1fr;gap:10px}
+.hq-a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:var(--r-lg);background:var(--card);box-shadow:var(--edge);text-decoration:none;color:var(--ink)}
+.hq-ic{flex:none;width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--a-bg);color:var(--a)}
+.hq-ic.g{background:var(--g-bg);color:var(--g)}
+.hq-ic.y{background:var(--y-bg);color:var(--y)}
+.hq-ic svg{width:20px;height:20px}
+.hq-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.hq-t b{font-size:16.5px;font-weight:800;line-height:1.35;color:var(--ink)}
+.hq-t small{font-size:14.5px;line-height:1.4;color:var(--ink2);word-break:keep-all}
+.hq-a:hover .hq-t b{color:var(--a)}
+.hq-go{flex:none;width:17px;height:17px;color:var(--ink3)}
+/* 확정 요약 카드 — 병원·조리원 상단에 결론만 먼저 보여 준다 */
+.picked{background:var(--card);border:1.5px solid var(--g);border-radius:var(--r-xl);padding:20px 22px;margin:0 0 22px;box-shadow:var(--float)}
+.picked-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+.picked-tag{display:inline-block;background:var(--g);color:var(--card);font-size:13px;font-weight:800;line-height:1.4;padding:2px 11px;border-radius:var(--r-pill)}
+.picked-h{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin:0}
+.picked .read{margin:0;padding:0;background:transparent;box-shadow:none}
+.picked .read dt{padding-top:8px}
+.picked .read dd{padding-top:8px;padding-bottom:8px}
 .sub{font-size:17px;line-height:1.85;margin:0;color:var(--ink2)}
 .meta{color:var(--ink2);font-size:15px;line-height:1.75;margin-top:18px}
 h2{font-size:30px;line-height:1.25;letter-spacing:-.03em;font-weight:800;margin:6px 4px 10px;text-wrap:balance}
@@ -123,6 +151,7 @@ h4.warn::before{display:inline-block;vertical-align:-3px;margin-right:6px}
 @media(min-width:900px){:root{--stick:136px}}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .nav-logo,.nav-theme{display:none}
+@media(min-width:900px){.nav-ctrls{display:inline-flex}.mob-bar{display:none}}
 .nav-tabs{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;gap:2px;background:var(--card);
   border-radius:22px 22px 0 0;box-shadow:0 -2px 12px rgba(120,80,40,.09);
   padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
@@ -151,7 +180,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .nav-tabs{position:static;gap:4px;background:none;border-radius:0;box-shadow:none;padding:0}
   .nav-tab{flex:none;flex-direction:row;gap:7px;min-height:44px;padding:8px 16px;border-radius:var(--r-pill);font-size:15.5px;letter-spacing:-.01em;color:var(--ink2)}
   .nav-tab svg{width:19px;height:19px}
-  .nav-theme{display:inline-flex;margin-left:10px}
+  .nav-theme{display:inline-flex;margin-left:0}
   .subbar{position:sticky;top:var(--nav-h);z-index:80;padding:10px 0}
   .sub-tabs{display:flex;overflow-x:auto}
   .sub-tab{flex:none;padding:8px 17px;white-space:nowrap}
@@ -257,8 +286,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* 두 칸은 1100px 부터다. 그보다 좁으면 왼쪽 칸에서 두 자리 주수(「38주 2일」)가 고리와 겹친다 */
 @media(min-width:1100px){
   /* 셋째 줄(할 일)이 남는 높이를 받는다. 그래야 오른쪽 목록이 길어도 오늘 칸과 다음 일정 칸 사이가 벌어지지 않는다 */
-  .home{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;gap:16px 22px;align-items:start;
-    grid-template-areas:"today list" "next list" "todo list" "sub sub" "meta meta"}
+  .home{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;gap:16px 22px;align-items:start;
+    grid-template-areas:"today list" "next list" "quick list" "todo list" "sub sub" "meta meta"}
   .today{grid-area:today;padding:26px 28px}
   .today-n{font-size:clamp(48px,4.2vw,60px)}
   .today .ring{width:118px;height:118px}
@@ -269,6 +298,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .ts-t small{font-size:15.5px}
   .nextc{grid-area:next;padding:22px 28px 24px}
   .nextc-t{font-size:25px}
+  .home-quick{grid-area:quick}
   .home-list{grid-area:list}
   .home-h{margin-top:2px}
   .home>.fold{grid-area:todo}
@@ -832,14 +862,14 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   :is(table.stk:has(th:nth-child(4)),#hospital>table.stk){background:none;box-shadow:none;border-radius:0;overflow:visible}
   :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) tr{background:var(--card);border-radius:var(--r-md);box-shadow:var(--edge);padding:16px 18px 14px;margin:0 0 10px}
   :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) td{padding:5px 0;border:0;font-size:16px;line-height:1.7;white-space:normal;text-align:left;min-width:0}
-  :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--ink3);margin-bottom:1px}
-  :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) td:first-child{font-size:17px;font-weight:800;padding-top:0}
-  :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) td:first-child::before{display:none}
-  :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) td.num,:is(table.stk:has(th:nth-child(4)),#hospital>table.stk) td.dt{font-size:16px}
-  .fold-b :is(table.stk:has(th:nth-child(4)),#hospital>table.stk) tr{box-shadow:0 0 0 1px var(--hair)}
+  :is(table.stk:has(th:nth-child(4)),#hospital table.stk) td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--ink3);margin-bottom:1px}
+  :is(table.stk:has(th:nth-child(4)),#hospital table.stk) td:first-child{font-size:17px;font-weight:800;padding-top:0}
+  :is(table.stk:has(th:nth-child(4)),#hospital table.stk) td:first-child::before{display:none}
+  :is(table.stk:has(th:nth-child(4)),#hospital table.stk) td.num,:is(table.stk:has(th:nth-child(4)),#hospital table.stk) td.dt{font-size:16px}
+  .fold-b :is(table.stk:has(th:nth-child(4)),#hospital table.stk) tr{box-shadow:0 0 0 1px var(--hair)}
 }
 </style>
-<script>try{var t0=localStorage.getItem('ivf-theme');if(t0==='light'||t0==='dark')document.documentElement.setAttribute('data-theme',t0);}catch(e){}</script>
+<script>try{var t0=localStorage.getItem('ivf-theme');if(t0==='light'||t0==='dark')document.documentElement.setAttribute('data-theme',t0);var qv=new URLSearchParams(location.search).get('view'),v0=(qv==='all'||qv==='family')?qv:localStorage.getItem('ivf-view');document.documentElement.setAttribute('data-view',v0==='all'?'all':'family');}catch(e){document.documentElement.setAttribute('data-view','family');}</script>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="메뉴">
@@ -847,13 +877,19 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   <div class="nav-tabs" role="tablist" aria-label="메뉴">
     <button class="nav-tab" type="button" role="tab" id="nav-home" data-group="home" aria-controls="top" aria-selected="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5V17H3z"/></svg><span>홈</span></button>
     <button class="nav-tab" type="button" role="tab" id="nav-plan" data-group="plan" aria-controls="timeline leave" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="3"/><path d="M3 8h14M7 2v4M13 2v4"/></svg><span>일정</span></button>
-    <button class="nav-tab" type="button" role="tab" id="nav-preg" data-group="preg" aria-controls="risk why weekly meds size food" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17s-6.5-4-6.5-8.5A3.5 3.5 0 0 1 10 6.5a3.5 3.5 0 0 1 6.5 2C16.5 13 10 17 10 17z"/></svg><span>임신 중</span></button>
-    <button class="nav-tab" type="button" role="tab" id="nav-prep" data-group="prep" aria-controls="support care helper hospital" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="13" height="10" rx="2.5"/><path d="M7 7V5.5a3 3 0 0 1 6 0V7"/></svg><span>출산 준비</span></button>
+    <button class="nav-tab" type="button" role="tab" id="nav-preg" data-group="preg" aria-controls="size food weekly meds why risk" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17s-6.5-4-6.5-8.5A3.5 3.5 0 0 1 10 6.5a3.5 3.5 0 0 1 6.5 2C16.5 13 10 17 10 17z"/></svg><span>임신 중</span></button>
+    <button class="nav-tab" type="button" role="tab" id="nav-prep" data-group="prep" aria-controls="hospital care helper support" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="13" height="10" rx="2.5"/><path d="M7 7V5.5a3 3 0 0 1 6 0V7"/></svg><span>출산 준비</span></button>
     <button class="nav-tab" type="button" role="tab" id="nav-photo" data-group="photo" aria-controls="album" aria-selected="false" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="3"/><circle cx="7.5" cy="8.5" r="1.5"/><path d="m4 14 4-4 3 3 2-2 3 3"/></svg><span>사진</span></button>
   </div>
-  <div class="theme nav-theme" role="group" aria-label="화면 밝기">
-    <button type="button" class="theme-b" data-theme-set="light" aria-pressed="false">밝게</button>
-    <button type="button" class="theme-b" data-theme-set="dark" aria-pressed="false">어둡게</button>
+  <div class="nav-ctrls">
+    <div class="view-sw" role="group" aria-label="보기 범위">
+      <button type="button" class="view-b" data-view-set="family" aria-pressed="true">가족 보기</button>
+      <button type="button" class="view-b" data-view-set="all" aria-pressed="false">부부 전체</button>
+    </div>
+    <div class="theme nav-theme" role="group" aria-label="화면 밝기">
+      <button type="button" class="theme-b" data-theme-set="light" aria-pressed="false">밝게</button>
+      <button type="button" class="theme-b" data-theme-set="dark" aria-pressed="false">어둡게</button>
+    </div>
   </div>
 </nav>
 <div class="wrap">
@@ -862,9 +898,15 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
 <section class="panel tabp home" id="top" role="tabpanel" aria-labelledby="nav-home" tabindex="0">
   <div class="home-head">
     <div class="home-title" aria-hidden="true">시험관 임신 일정표</div>
-    <div class="theme" role="group" aria-label="화면 밝기">
-      <button type="button" class="theme-b" data-theme-set="light" aria-pressed="false">밝게</button>
-      <button type="button" class="theme-b" data-theme-set="dark" aria-pressed="false">어둡게</button>
+    <div class="home-ctrls">
+      <div class="view-sw" role="group" aria-label="보기 범위">
+        <button type="button" class="view-b" data-view-set="family" aria-pressed="true">가족 보기</button>
+        <button type="button" class="view-b" data-view-set="all" aria-pressed="false">부부 전체</button>
+      </div>
+      <div class="theme" role="group" aria-label="화면 밝기">
+        <button type="button" class="theme-b" data-theme-set="light" aria-pressed="false">밝게</button>
+        <button type="button" class="theme-b" data-theme-set="dark" aria-pressed="false">어둡게</button>
+      </div>
     </div>
   </div>
   <div class="today">
@@ -883,12 +925,29 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   <div class="nextc" id="h-next" role="group" aria-label="다음 일정" hidden>
     <span class="nextc-left" id="h-left"></span><span class="nextc-d" id="h-nd"></span><span class="nextc-t" id="h-nt"></span><span class="nextc-w" id="h-nw"></span>
   </div>
+  <div class="home-quick" aria-label="자주 보는 화면">
+    <a class="hq-a" href="#album">
+      <span class="hq-ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="3"/><circle cx="7.5" cy="8.5" r="1.5"/><path d="m4 14 4-4 3 3 2-2 3 3"/></svg></span>
+      <span class="hq-t"><b>사진과 영상</b><small>초음파 기록과 육촌 찰콩이 보기</small></span>
+      <svg class="hq-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg>
+    </a>
+    <a class="hq-a" href="#food">
+      <span class="hq-ic y"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 3v14M14 3v14M14 3c1.8 1.2 2.5 3.3 2.5 5.5 0 1.6-.9 2.7-2.5 3"/></svg></span>
+      <span class="hq-t"><b>입덧 음식</b><small>지금 잘 먹는 음식과 피할 음식</small></span>
+      <svg class="hq-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg>
+    </a>
+    <a class="hq-a" href="#hospital">
+      <span class="hq-ic g"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M10 7.5v6M7 10.5h6"/></svg></span>
+      <span class="hq-t"><b>확정된 병원과 조리원</b><small>분당제일과 판교 트리니티 2주</small></span>
+      <svg class="hq-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg>
+    </a>
+  </div>
   <div class="home-list">
     <h2 class="home-h">큰 일정</h2>
     <ol class="gl-list" id="gl-list"></ol>
     <p class="gl-foot">날짜는 병원 사정으로 바뀔 수 있습니다. 자세한 내용은 메뉴에서 각 화면을 열어 보시면 됩니다.</p>
   </div>
-  <details class="fold" id="todo">
+  <details class="fold" id="todo" data-only="couple">
     <summary>앞으로 할 일과 정할 일<span class="fold-n">할 일 9가지, 정할 일 4가지</span></summary>
     <div class="fold-b">
       <p>아래 표에서 날짜가 가까운 것부터 보시면 됩니다. 끝난 일은 표에서 지워 나갑니다.</p>
@@ -919,31 +978,40 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       </table>
     </div>
   </details>
-  <p class="sub">두 분이 <span class="dd" data-k="T"></span>에 이식하신 배아는 PGT-A, 그러니까 염색체 검사를 통과한 배아입니다. 이 페이지에는 이식부터 출산까지의 일정을 날짜별로 정리해 두었고 메뉴에서 주제를 고르시면 그 내용이 열립니다.</p>
-  <p class="meta">기준: 이식 때 아내 만 36세, 남편 만 33세. 5일 배아, PGT-A 정상. 여기 적힌 날짜와 숫자는 일반적인 값이라 병원에서 들은 것과 다르면 병원 말이 맞습니다.</p>
+  <p class="sub" data-only="family"><span class="dd" data-k="T"></span>에 염색체 검사를 통과한 건강한 배아를 이식해 아기를 만났습니다. 아기가 크는 모습과 앞으로의 일정을 가족들과 함께 보려고 한곳에 모아 두었습니다.</p>
+  <p class="meta" data-only="family">여기 적힌 날짜는 병원 진료 사정에 따라 조금씩 달라질 수 있습니다.</p>
+  <p class="sub" data-only="couple">두 분이 <span class="dd" data-k="T"></span>에 이식하신 배아는 PGT-A, 그러니까 염색체 검사를 통과한 배아입니다. 이 페이지에는 이식부터 출산까지의 일정을 날짜별로 정리해 두었고 메뉴에서 주제를 고르시면 그 내용이 열립니다.</p>
+  <p class="meta" data-only="couple">기준: 이식 때 아내 만 36세, 남편 만 33세. 5일 배아, PGT-A 정상. 여기 적힌 날짜와 숫자는 일반적인 값이라 병원에서 들은 것과 다르면 병원 말이 맞습니다.</p>
 </section>
 
 
 
 <div class="tabbox">
+<div class="mob-bar" id="mob-bar" hidden>
+  <span class="mob-bar-l">보기 범위</span>
+  <div class="view-sw" role="group" aria-label="보기 범위">
+    <button type="button" class="view-b" data-view-set="family" aria-pressed="true">가족 보기</button>
+    <button type="button" class="view-b" data-view-set="all" aria-pressed="false">부부 전체</button>
+  </div>
+</div>
 <div class="subbar" hidden>
   <div class="sub-tabs" role="tablist" aria-label="일정 항목" data-group="plan" hidden>
     <button class="sub-tab" type="button" role="tab" id="tab-timeline" aria-controls="timeline" aria-selected="true">전체 일정</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-leave" aria-controls="leave" aria-selected="false" tabindex="-1">휴가 계획</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-leave" aria-controls="leave" aria-selected="false" tabindex="-1" data-only="couple">휴가 계획</button>
   </div>
   <div class="sub-tabs" role="tablist" aria-label="임신 중 항목" data-group="preg" hidden>
-    <button class="sub-tab" type="button" role="tab" id="tab-risk" aria-controls="risk" aria-selected="true">유산 위험</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-why" aria-controls="why" aria-selected="false" tabindex="-1">PGT-A 배아</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-weekly" aria-controls="weekly" aria-selected="false" tabindex="-1">시기별 할 일</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-meds" aria-controls="meds" aria-selected="false" tabindex="-1">약 안내</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-size" aria-controls="size" aria-selected="false" tabindex="-1">아기 크기</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-size" aria-controls="size" aria-selected="true">아기 크기</button>
     <button class="sub-tab" type="button" role="tab" id="tab-food" aria-controls="food" aria-selected="false" tabindex="-1">입덧 음식</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-weekly" aria-controls="weekly" aria-selected="false" tabindex="-1" data-only="couple">시기별 할 일</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-meds" aria-controls="meds" aria-selected="false" tabindex="-1" data-only="couple">약 안내</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-why" aria-controls="why" aria-selected="false" tabindex="-1" data-only="couple">PGT-A 배아</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-risk" aria-controls="risk" aria-selected="false" tabindex="-1" data-only="couple">유산 위험</button>
   </div>
   <div class="sub-tabs" role="tablist" aria-label="출산 준비 항목" data-group="prep" hidden>
-    <button class="sub-tab" type="button" role="tab" id="tab-support" aria-controls="support" aria-selected="true">지원금과 보험</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-hospital" aria-controls="hospital" aria-selected="true">분만 병원</button>
     <button class="sub-tab" type="button" role="tab" id="tab-care" aria-controls="care" aria-selected="false" tabindex="-1">조리원과 어린이집</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-helper" aria-controls="helper" aria-selected="false" tabindex="-1">산후도우미</button>
-    <button class="sub-tab" type="button" role="tab" id="tab-hospital" aria-controls="hospital" aria-selected="false" tabindex="-1">분만 병원</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-helper" aria-controls="helper" aria-selected="false" tabindex="-1" data-only="couple">산후도우미</button>
+    <button class="sub-tab" type="button" role="tab" id="tab-support" aria-controls="support" aria-selected="false" tabindex="-1" data-only="couple">지원금과 보험</button>
   </div>
 </div>
 
@@ -1008,7 +1076,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   </div>
   <ul class="pts">
     <li><b class="pt-h">분당제일은 4박 5일, 퇴원하는 날 조리원으로</b>분당제일은 수술하는 날 입원해서 수술 4일 뒤에 퇴원하고 퇴원하는 날 바로 조리원에 들어갑니다. 병원 자주 묻는 질문에는 입원 연장이 안 된다고 적혀 있습니다.</li>
-    <li><b class="pt-h">조리원은 예정일로 먼저 계약합니다</b>조리원은 수술일이 정해지지 않아도 출산 예정일로 계약할 수 있어서 판교 트리니티와 2주로 계약을 마치고 계약금 120만 원을 냈습니다. 수술일이 잡히면 조리원에 입소일을 알려 주시면 됩니다.</li>
+    <li><b class="pt-h">조리원은 예정일로 먼저 계약합니다</b>조리원은 수술일이 정해지지 않아도 출산 예정일로 계약할 수 있어서 판교 트리니티와 2주로 계약을 마쳤습니다<span data-only="couple">(계약금 120만 원)</span>. 수술일이 잡히면 조리원에 입소일을 알려 주시면 됩니다.</li>
     <li><b class="pt-h">출산 예정일(40주)은 <span id="bt-eddh"></span></b><span id="bt-edd"></span></li>
   </ul>
 
@@ -1051,7 +1119,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       <li class="c"><b class="pt-h">출산 전에 출산휴가를 못 쓰게 되는 경우</b>연차 15일, 리프레시 15일, 무급휴가 7일(주말 이틀 포함)로 7/1까지 채우게 되는데 무급휴가는 조직장 승인을 받아야 쓸 수 있습니다.</li>
       <li class="a"><b class="pt-h">배우자 출산휴가는 출산 전에도 씁니다</b>출산 예정일 50일 전(5/27)부터 쓸 수 있는 휴가입니다.<ul><li>20일을 모두 출산 전에 쓰셔도 괜찮습니다</li><li>출산일이 휴가 안에 들어야 한다는 규칙은 아내의 출산전후휴가에만 있어서 배우자 출산휴가는 출산일이 휴가 안에 들지 않아도 됩니다</li><li>주말과 공휴일은 20일에 들어가지 않습니다</li></ul></li>
       <li class="b"><b class="pt-h">신청은 휴가 시작 전에, 경조사 신청서로</b>경조일에 예정일(7/16)을 적어서 올리면 결재가 난 뒤에 근태에 자동으로 들어갑니다.<ul><li>경조일 전이나 당일에 신청해야 합니다</li><li>이 기간을 넘기면 경조금과 휴가를 모두 받지 못하고 나중에 소급해서 받을 수도 없습니다</li></ul></li>
-      <li class="c"><b class="pt-h">경조일에는 출산 예정일을 넣습니다</b>여기에 넣는 날짜는 병원이 임신확인서에 적어 주는 분만 예정일입니다.<ul><li>수술일을 넣어도 되는지는 경조사 담당자에게 확인하시면 됩니다</li><li>시험관은 이식일로 예정일을 계산하기 때문에 7/16 그대로일 가능성이 크지만 서류에 적힌 날짜가 다르면 서류를 따릅니다</li><li>예정일이 7/24보다 뒤로 가지 않으면 출산휴가를 6/4에 시작하는 것은 그대로입니다</li><li>실제 출산일이 예정일과 다르면 경조사 변경신청서로 고치시면 됩니다</li></ul></li>
+      <li class="c"><b class="pt-h">경조일에는 출산 예정일을 넣습니다</b>여기에 넣는 날짜는 병원이 임신확인서에 적어 주는 분만 예정일입니다.<ul><li>수술일을 넣어도 되는지는 경조사 담당자에게 확인하시면 됩니다</li><li>시험관은 이식일로 예정일을 계산하기 때문에 7/16 그대로일 가능성이 크지만 서류에 적힌 날짜가 다르면 서류를 따릅니다</li><li>예정일이 7/24보다 뒤로 가지 않으면 출산휴가는 그대로 6/4에 시작합니다</li><li>실제 출산일이 예정일과 다르면 경조사 변경신청서로 고치시면 됩니다</li></ul></li>
       <li><b class="pt-h">연차는 안 써도 수당으로 나옵니다</b>쓰지 못한 연차는 다음 해 1월에 수당으로 나오기 때문에 연차를 앞에 붙여 쓰면 수당을 받는 대신 그만큼 쉬는 날을 받게 됩니다. 이틀 이상 붙여 쓰면 하루 5만 원씩 지원금이 더 나옵니다.</li>
       <li class="b"><b class="pt-h">육아휴직 신청서는 출생 뒤에 올립니다</b>인사 시스템에 자녀 정보가 등록돼 있어야 신청할 수 있다는 답을 받았기 때문입니다.<ul><li>아이가 태어나면 가족 정보부터 등록한 다음 휴직 신청서를 올리시면 되고 회사 모바일 앱으로도 할 수 있습니다</li><li>조직장에게는 휴가에서 휴직으로 이어 쓸 계획을 미리 알려 두시면 됩니다</li><li>신청서를 미리 올려 두지 않기 때문에 출생일이 바뀌어도 고쳐야 할 신청서가 없습니다</li><li>규정은 시작일 7일 전까지 신청하는 것이지만 출생 뒤에 올릴 때는 시작일을 출생 당일이나 바로 다음 날로 잡을 수 있다는 답을 받았습니다</li><li>자녀 정보를 등록하려면 아이 이름과 주민등록번호가 나오는 가족관계증명서나 주민등록등본이 필요해서 출생신고를 먼저 합니다</li><li>시작일이 지난 뒤에 올리는 사후 신청으로 하라는 답을 받았기 때문에 서류가 출생 며칠 뒤에 나오더라도 시작일은 출생일로 적습니다. 서류가 준비되는 대로 바로 올리시면 됩니다</li></ul></li>
       <li class="a"><b class="pt-h">리프레시 15일은 예비로 둡니다</b>5/2에 생기고 3년 안에 쓰면 되는 휴가입니다. 수술일이 밀려 빈 날이 생기면 이 휴가로 메웁니다.<ul><li>세 번에 나눠 쓰는데 1회차와 2회차는 5일 이상이어야 하고 3회차만 5일보다 짧아도 됩니다</li><li>휴직 중에는 쓸 수 없지만 휴직 바로 앞에는 쓸 수 있습니다</li><li>법정 육아휴직을 쓰는 동안에도 3년 주기는 그대로 돌아갑니다</li></ul></li>
@@ -1254,6 +1322,9 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       <div class="scale-d">출산까지 갈 확률입니다. <span class="dd" data-k="HB"></span>에 심장이 1분에 158번 뛰는 것을 확인했습니다</div>
     </div>
   </div>
+  <details class="fold" id="risk-detail">
+    <summary>확률 계산 근거와 주의할 경우, 계산기 비교<span class="fold-n">상세 자료, 출처 20개</span></summary>
+    <div class="fold-b">
   <ul class="pts">
     <li class="a"><b class="pt-h">두 수치를 함께 넣으면 93%입니다</b>PGT-A 정상 배아 하나를 동결 이식해 양성이 나온 1,581명의 기록으로 만든 계산기(iHOPE)가 있는데 1차와 2차 수치를 각각 이식 며칠째에 측정했는지와 함께 넣으면 출산까지 갈 확률이 나옵니다. 두 분 값(8일째 93.1, 12일째 656)을 넣어 계산하면 93%입니다. 같은 1차 수치에서 2차가 이틀에 두 배씩 오른 372였다면 77%였습니다. 계산기에 값을 넣는 법은 아래 「출산 확률 계산기」에서 보시면 됩니다.</li>
     <li><b class="pt-h">1차만 보는 연구는 6,410번을 셌습니다</b>미국의 한 난임 병원이 PGT-A 정상 배아 하나를 이식해 양성이 나온 6,410번을 출산까지 추적했는데 이식 9일째 수치가 100을 넘은 경우에는 88%가 출산했습니다.</li>
@@ -1411,6 +1482,8 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       <p class="meta">이 숫자들은 여러 사람의 평균이어서 이전 유산이나 자궁 상태 같은 두 분만의 사정은 들어 있지 않습니다. 93%는 1차를 주로 10일째에 측정한 자료로 만든 계산기가 낸 값인데 두 분은 8일째에 측정했습니다. 1차만 보는 85%에는 8일째 수치를 9일째로 바꾼 추정이 들어 있고 95%, 98%, 97%와 졸업 뒤 98%는 93%에서 단계별 표로 다시 계산한 추정입니다. 담당 선생님 말씀이 이 숫자보다 우선입니다.</p>
     </div>
   </details>
+    </div>
+  </details>
 
   <div class="callout"><div class="co-h">가장 큰 고비는 심장박동을 확인하는 6~7주입니다</div>심장박동을 확인한 뒤로는 유산 위험이 빠르게 내려가서 8주면 1~2%, 12주를 넘기면 1% 아래가 됩니다.<br>그래서 많은 부부가 12주에 주변에 임신을 알립니다.<br>두 분은 11월 30일에 심장박동을 확인해서 이 고비를 지났습니다.</div>
 
@@ -1531,7 +1604,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     <li><b class="pt-h">100번 중 30~40번은 착상이 안 됩니다</b>염색체가 정상이어도 자궁내막 상태와 배아의 시기가 맞아야 착상이 되고 건강한 부부의 자연 임신도 한 달 성공 확률이 20~30%입니다. 「50% 이상」에서 빠지는 가장 큰 부분이 이렇게 착상이 안 되는 경우이고 염색체와는 상관없습니다.</li>
     <li class="a"><b class="pt-h">양성 뒤 유산은 10번 중 1번꼴입니다</b>피검사 양성 60~70번 중 유산은 6~8번이고 이 비율이 이 페이지의 「약 12%」입니다. 수치가 잘 나온 양성이면 10번 중 9번 가까이는 출산까지 갑니다. 두 분 값(1차 93.1, 2차 656)을 계산기에 넣으면 약 93%가 나오고 11월 16일 첫 초음파에서 아기집과 난황을 본 뒤에는 약 95%로, 11월 30일에 심장박동을 확인한 뒤에는 약 97%로 올랐습니다. 자세한 내용은 유산 위험 화면에서 보실 수 있습니다.</li>
     <li><b class="pt-h">「50% 이상」도 좋은 숫자입니다</b>검사 안 한 배아는 같은 나이에서 37%입니다. 36세 자연 임신의 한 달 성공률과 비교하면 두 배입니다.</li>
-    <li><b class="pt-h">양성이 나오면 셈이 바뀝니다</b>양성이 나온 뒤에는 착상이 안 되는 30~40번이 이미 두 분과 상관없는 일이 되어서 남는 것은 유산 6~8번뿐입니다. 같은 출산 횟수라도 어디서부터 세느냐에 따라 확률이 달라지는데 그 차이는 아래 표에서 보시면 됩니다.</li>
+    <li><b class="pt-h">양성이 나오면 셈이 바뀝니다</b>양성이 나온 뒤에는 착상이 안 되는 30~40번이 이미 두 분과 상관없는 일이 되어서 유산 6~8번만 남습니다. 같은 출산 횟수라도 어디서부터 세느냐에 따라 확률이 달라지는데 그 차이는 아래 표에서 보시면 됩니다.</li>
   </ul>
   <div class="tw">
     <table class="stk">
@@ -1581,7 +1654,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
           <tbody>
             <tr><td data-l="검사">PGT-A</td><td data-l="언제">이식 전, 배아 5~6일째<br>• 정상으로 마쳤습니다</td><td data-l="방법">배아 바깥쪽 세포 5~10개<br>• 나중에 태반이 될 쪽입니다</td><td data-l="보는 것">염색체 23쌍의 개수</td></tr>
             <tr><td data-l="검사">1차 기형아 검사<br>• 분당제일은 「1차 정밀 입체 초음파」라고 부릅니다</td><td data-l="언제">11주 0일~13주 6일에만 (<span class="dd" data-k="NT"></span>)<br>• 12월 29일로 잡았습니다</td><td data-l="방법">초음파로 아기 목 뒤 두께를 측정합니다<br>• 피검사를 함께 하는 병원도 있습니다</td><td data-l="보는 것">염색체 이상 가능성, 아기의 구조 이상(머리, 심장, 팔다리 등)</td></tr>
-            <tr><td data-l="검사">NIPT (니프티)</td><td data-l="언제">10주(<span class="dd" data-k="NIPT"></span>)부터<br>• 난임센터 선생님이 PGT-A를 했어도 받아야 한다고 하셔서 12월 29일에 함께 받으시면 됩니다<br>• 분당제일로 옮긴 산모 후기 3건은 첫 진료 날 니프티 피를 함께 뽑았습니다</td><td data-l="방법">엄마 피에 섞인 아기 DNA 조각<br>• 대부분 태반에서 나온 것입니다</td><td data-l="보는 것">21번(다운증후군), 18번, 13번 염색체 개수<br>• 더 많이 보는 상품도 있습니다</td></tr>
+            <tr><td data-l="검사">NIPT (니프티)</td><td data-l="언제">10주(<span class="dd" data-k="NIPT"></span>)부터<br>• 난임센터 선생님이 PGT-A를 했어도 받아야 한다고 하셔서 12월 29일에 함께 받으시면 됩니다<br>• 분당제일로 옮긴 산모 후기 3건은 첫 진료 날 니프티 피를 함께 뽑았습니다</td><td data-l="방법">엄마 피에 섞인 아기 DNA 조각<br>• 대부분 태반에서 나옵니다</td><td data-l="보는 것">21번(다운증후군), 18번, 13번 염색체 개수<br>• 더 많이 보는 상품도 있습니다</td></tr>
             <tr><td data-l="검사">2차 기형아 혈액검사</td><td data-l="언제">15~20주 (<span class="dd" data-k="QUAD"></span>)</td><td data-l="방법">엄마 피</td><td data-l="보는 것">1차 결과와 합친 염색체 이상 가능성, 척추가 열린 채 생기는 이상(신경관 결손)</td></tr>
           </tbody>
         </table>
@@ -1607,7 +1680,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
         <tr data-p="1"><td data-l="시기">2 피검사 ~ 아기집</td><td data-l="날짜" class="dt dd" data-k="P2"></td><td data-l="주차" class="dt">4~5주</td><td data-l="병원 일정">2차 피검사, 첫 초음파</td><td data-l="요점">2차 피검사 수치가 656으로 잘 올라서 3차 피검사 없이 11월 16일 첫 초음파로 넘어갔습니다. 첫 초음파에서 아기집과 난황이 보였고 임신확인서도 나왔습니다.</td></tr>
         <tr data-p="2"><td data-l="시기">3 아기집 ~ 심장박동</td><td data-l="날짜" class="dt dd" data-k="P3"></td><td data-l="주차" class="dt">5~7주</td><td data-l="병원 일정">심장박동 초음파 <span class="dd" data-k="HB"></span></td><td data-l="요점">11월 30일에 아기 심장이 1분에 158번 뛰는 것을 확인해서 가장 큰 고비를 지났습니다. 아기 길이는 1.42cm로 날짜보다 이틀 컸습니다.<br>프로기노바는 이날로 끝났고 크리논은 9주까지 계속 씁니다.</td></tr>
         <tr data-p="3"><td data-l="시기">4 심장박동 ~ 졸업</td><td data-l="날짜" class="dt dd" data-k="P4"></td><td data-l="주차" class="dt">7~9주</td><td data-l="병원 일정">졸업 진료 <span class="dd" data-k="GRAD"></span></td><td data-l="요점">11월 30일에 임신 초기 피검사와 소변검사를 했고 입덧약도 처음 받았습니다. 크리논은 졸업 진료 날까지 빠짐없이 쓰시고 그날 아기를 확인한 뒤 끊습니다. 검사 결과지와 분만 병원에 가져갈 기록도 그날 받습니다.</td></tr>
-        <tr data-p="4"><td data-l="시기">5 졸업 ~ 12주</td><td data-l="날짜" class="dt dd" data-k="P5"></td><td data-l="주차" class="dt">9~12주</td><td data-l="병원 일정">12월 29일 분당제일 첫 진료와 1차 기형아 검사, NIPT</td><td data-l="요점">졸업 진료에서 크리논을 끊고 분만 병원으로 옮기는 때입니다. 약을 끊은 뒤 며칠 동안 조금 비치는 것은 흔한 일입니다.</td></tr>
+        <tr data-p="4"><td data-l="시기">5 졸업 ~ 12주</td><td data-l="날짜" class="dt dd" data-k="P5"></td><td data-l="주차" class="dt">9~12주</td><td data-l="병원 일정">12월 29일 분당제일 첫 진료와 1차 기형아 검사, NIPT</td><td data-l="요점">졸업 진료에서 크리논을 끊고 분만 병원으로 옮기는 때입니다. 약을 끊은 뒤 며칠 동안 조금 비치는 일이 흔합니다.</td></tr>
         <tr data-p="5"><td data-l="시기">6 12주 이후</td><td data-l="날짜" class="dt dd" data-k="P6"></td><td data-l="주차" class="dt">12주~</td><td data-l="병원 일정">중기 검사, 정기 검진</td><td data-l="요점">안정기라서 운동과 일상을 조금씩 되찾으시고 중기 검사 날짜만 챙기시면 됩니다.</td></tr>
       </tbody>
     </table>
@@ -1665,7 +1738,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
           <li>귀가 먹먹한 것은 피곤하기만 해도 누구에게나 생기고 왔다가 사라지기도 하는 증상이라 며칠 지켜보시면 됩니다. 계속 안 풀리거나 점점 심해지면 이비인후과에 가서 임신 초기라고 말씀하시면 됩니다. 임신했다고 해서 약을 전혀 못 쓰는 것은 아니어서 그 과 선생님이 쓸 수 있는 약으로 골라 주시는데 항생제처럼 약을 처방받을 때는 임신 초기라는 말을 꼭 하셔야 합니다.</li>
           <li>아랫배가 당기거나 콕콕 쑤시는 느낌은 자궁이 커지면서 흔히 생기는 것이니 놀라지 않으셔도 됩니다.</li>
           <li>조금 비치는 것은 이 시기에 흔하고 크리논이 자궁 입구를 자극해서 생기기도 합니다. 다만 양이 늘면 병원에 연락하셔야 합니다.</li>
-          <li>입덧이 일찍 올 수 있는데 그럴 때는 공복을 피하고 크래커나 과일처럼 가벼운 것을 조금씩 드시는 게 좋습니다.</li>
+          <li>입덧이 일찍 올 수 있는데 그럴 때는 공복을 피하고 크래커나 과일처럼 가벼운 것을 조금씩 드시면 속이 편합니다.</li>
           <li>소화가 안 되고 음식이 잘 안 들어가는 것은 임신 초기라 원래 그렇다고 했고 소화제는 먹지 말라고 했습니다.</li>
           <li>hCG 수치는 사람마다 범위가 아주 넓어서 검색해서 남과 비교하지 않으셔도 됩니다. 병원은 수치보다 두 배로 오르는 속도를 보고 선생님도 같은 말씀을 하셨습니다. 또 이 병원은 피검사를 일찍 하는 편이라 1차가 200이나 300 나왔다는 글과는 피를 뽑은 날이 다릅니다.</li>
         </ul></div>
@@ -1685,7 +1758,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   <details class="fold wkf">
     <summary>3 아기집 ~ 심장박동 확인<span class="fold-n dd" data-k="P3"></span></summary>
     <div class="fold-b">
-      <p>심장박동을 확인하는 날이 임신 초기에 가장 큰 고비이고 이날을 지나면 유산 위험이 크게 내려갑니다. 몸도 가장 힘든 때라 이 시기만큼은 두 분 모두 무리하지 않으시는 게 좋습니다.</p>
+      <p>심장박동을 확인하는 날이 임신 초기에 가장 큰 고비이고 이날을 지나면 유산 위험이 크게 내려갑니다. 몸도 가장 힘든 때라 이 시기만큼은 두 분 모두 무리하지 않고 충분히 쉬는 편이 안전합니다.</p>
       <div class="hosp"><b>병원</b><ul>
         <li>심장박동 초음파 <span class="dd" data-k="HB"></span>, <span class="dd" data-k="HBG"></span>. 첫 초음파 날 선생님이 2주 뒤로 잡아 주신 날이고 6주 초반에 보면 아직 안 보여 다시 오는 일이 흔해서 이 병원은 7주가 넘어서 봅니다.</li>
         <li>아기집 안에 아기가 보였고 화면에서 깜빡이는 심장이 1분에 158번 뛰었습니다. 선생님은 이 주수부터는 140~180번 사이를 정상으로 본다며 빠른 것이 아니라고 하셨습니다. 심장 소리 대신 화면의 심장박동 파형으로 보여 주셨습니다.</li>
@@ -1802,7 +1875,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       <div class="wk">
         <div><h4>예비 엄마 할 일</h4><ul>
           <li>걷기, 수영, 임산부 요가 같은 운동을 시작하셔도 되는데 숨이 찰 정도로 하는 것만 피하시면 됩니다.</li>
-          <li>국내 여행은 괜찮지만 장거리 비행은 병원과 상의하시는 게 좋습니다.</li>
+          <li>국내 여행은 괜찮지만 장거리 비행은 병원과 먼저 상의합니다.</li>
           <li>18~20주 전후로 태동을 느끼기 시작하는데 첫 임신은 늦게 느끼는 편이라 조금 늦어도 괜찮습니다.</li>
           <li>임신 전 체중이 정상이었다면 임신 기간 전체로 11.5~16kg 느는 것이 기준입니다.</li>
           <li>28주 이후에 태동이 평소보다 확 줄면 바로 병원에 연락하셔야 합니다.</li>
@@ -1954,7 +2027,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
 
 <section class="panel tabp" id="food" role="tabpanel" aria-labelledby="tab-food" tabindex="0" hidden>
   <h2>입덧 음식</h2>
-  <p class="sec-desc">아내가 입덧 중에도 꾸준히 먹을 수 있는 음식, 중간인 음식, 못 먹는 음식을 나누어 모아 두었으니 끼니를 챙기거나 음식을 사 가실 때 여기서 고르시면 됩니다. 먹을 수 있는 음식이 새로 생기거나 못 먹게 되는 음식이 있으면 이 목록을 계속 고쳐 나갑니다. 목록 아래에는 입덧할 때 먹는 법부터 배달음식까지 공식 자료로 찾아 정리해 두었습니다.</p>
+  <p class="sec-desc">입덧 중에도 잘 먹는 음식, 그날 속 상태에 따라 다른 음식, 먹기 힘든 음식을 나누어 모아 두었습니다. 식사를 챙기거나 음식을 사 올 때 여기서 고르시면 됩니다. 먹을 수 있는 음식이 달라질 때마다 이 목록도 함께 고쳐 나갑니다. 아래 펼쳐보기에는 입덧할 때 먹는 법부터 피해야 할 음식, 배달음식까지 공식 자료로 정리해 두었습니다.</p>
   <div class="fd-now">
     <div class="fd-sum">
       <div><span class="fd-k">먹을 수 있음</span><b class="fd-n" id="fd-n1"></b></div>
@@ -1966,12 +2039,15 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   <h3>꾸준히 먹을 수 있는 음식</h3>
   <ul class="fd-grid" id="fd-grid"></ul>
   <h3>중간인 음식</h3>
-  <p class="sz-note">꾸준히 먹을 수 있는 음식과 못 먹는 음식의 중간이라 사 가시기 전에 한 번 물어보시면 됩니다.</p>
+  <p class="sz-note">그날 속 상태에 따라 먹을 수 있을 때도 있고 힘들 때도 있어서, 챙겨 주시기 전에 한 번 물어봐 주세요.</p>
   <ul class="fd-grid mid" id="fd-mid"></ul>
   <h3>못 먹는 음식</h3>
-  <p class="sz-note">고기는 구운 것을 못 드시니 음식을 사 가실 때는 아래 음식을 피해 주시면 됩니다.</p>
+  <p class="sz-note">구운 고기는 아직 먹기 힘들어해서 음식을 챙길 때는 아래 메뉴를 피해 주세요.</p>
   <ul class="fd-grid no" id="fd-no"></ul>
 
+  <details class="fold">
+    <summary>입덧할 때 먹는 법과 병원 연락 기준<span class="fold-n">핵심 10가지</span></summary>
+    <div class="fold-b">
   <h3>입덧할 때 먹는 법</h3>
   <p class="birth-sub">「입덧할 때는 원하는 걸 다 먹여도 상관없는지」 궁금하셨는데 무엇이든 괜찮다고 적은 공식 안내는 없지만 미국산부인과학회는 담백한 음식이 당기지 않으면 다른 음식을 먹어 보라며 먹을 수 있고 속에 남는 음식을 찾는 것이 목표라고 안내합니다. 그래서 아래 「먹으면 안 되는 음식」에 들지 않는다면 아내가 당기는 음식을 드시면 됩니다.</p>
   <div class="callout"><div class="co-h">입덧 때문에 골고루 못 드셔도 아기는 대개 괜찮습니다</div>질병관리청 국가건강정보포털은 약하거나 중간 정도의 입덧은 임신 결과에 거의 영향을 주지 않는다고 하고 미국산부인과학회도 입덧은 대개 엄마와 아기의 건강을 해치지 않는다고 안내합니다. 다만 음식도 물도 넘기지 못해 몸무게가 빠지기 시작하면 아기의 출생 체중에 영향을 줄 수 있어서 그때는 병원에 알리셔야 합니다.</div>
@@ -1995,7 +2071,12 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </li>
     <li><b class="pt-h">입덧이 나아지는 때</b>미국산부인과학회는 대부분 14주쯤 나아진다고 하고 국가건강정보포털은 11~13주에 가장 심했다가 절반쯤은 14주 무렵, 열 명 중 아홉 명은 22주쯤 나아진다고 합니다. 영국 국민보건서비스는 16~20주쯤이라고 안내합니다. 두 분 날짜로 14주는 <span class="dd" data-k="W14"></span>, 22주는 <span class="dd" data-k="W22"></span>입니다.</li>
   </ul>
+    </div>
+  </details>
 
+  <details class="fold">
+    <summary>아기가 영양을 받는 길<span class="fold-n">난황 → 탯줄 → 태반 3단계</span></summary>
+    <div class="fold-b">
   <h3>아기가 영양을 받는 길</h3>
   <p class="birth-sub">11월 30일 초음파 때 「탯줄로 영양 공급받고 난황은 크게 의미는 없다」는 설명을 들으셨는데 연구로 보면 7주에 탯줄로 피가 오가는 것은 맞고 난황이 하던 일을 태반이 넘겨받는 때는 8~10주쯤이라 그보다 조금 뒤입니다. 아기가 영양을 받는 길은 아래 세 단계로 바뀝니다.</p>
   <div class="steps">
@@ -2019,7 +2100,12 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </div>
   </div>
   <div class="callout"><div class="co-h">식단은 2분기(14주)부터 바꾸시면 됩니다</div>찾아본 공식 기준 가운데 영양을 받는 길이 바뀌는 8~12주에 맞춰 식단을 바꾸라는 곳은 없었고 더 먹으라고 하는 때는 모두 2분기부터였습니다. 아기 몸무게는 10주에 35g쯤이었다가 40주에 3.6kg쯤으로 늘어나기 때문에 처음 석 달은 평소처럼 드시고 늘어나는 열량과 단백질은 2분기부터 챙기시면 됩니다. 엽산은 신경관이 닫히는 6주 전후에 가장 중요해서 이미 그 시기를 지났지만 12주까지는 계속 드시면 됩니다.</div>
+    </div>
+  </details>
 
+  <details class="fold">
+    <summary>주차별 식단<span class="fold-n">1분기 ~ 3분기</span></summary>
+    <div class="fold-b">
   <h3>주차별 식단</h3>
   <p class="birth-sub">처음 석 달은 몸무게가 거의 늘지 않아서 더 먹을 필요가 없다고 미국산부인과학회와 한국 기준이 같이 안내하고 열량과 단백질은 2분기(14주)부터 더 챙기시면 됩니다. 더 먹을 양은 2025년 12월에 새로 나온 한국인 영양소 섭취기준에서 가져왔고 시기마다 챙길 것은 국가건강정보포털의 임산부 식생활 안내를 따랐습니다.</p>
   <div class="tbl-wrap">
@@ -2034,7 +2120,12 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   </div>
   <p class="meta">더 먹을 양은 2025년 기준이고 2020년 기준에서는 2분기 단백질이 15g이었습니다. 영국 국민보건서비스는 마지막 석 달에만 하루 200kcal를 더 먹으라고 해서 나라마다 조금 다르지만 처음 석 달에 더 먹을 양이 없다는 데는 모든 기준이 같습니다.</p>
   <p class="meta">물은 임신 기간 내내 하루 6컵 이상 드시면 되고 생선은 아기 뇌 발달에 필요한 오메가-3 지방산이 들어 있어서 수은이 적은 것으로 일주일에 2~3번 드시기를 미국산부인과학회가 권합니다. 몸무게는 임신 전 체중이 정상이었다면 임신 기간 전체로 11.5~16kg 느는 것이 기준이고 2분기부터는 일주일에 0.4kg쯤씩 늡니다.</p>
+    </div>
+  </details>
 
+  <details class="fold">
+    <summary>먹으면 안 되는 음식<span class="fold-n">피할 음식 12가지</span></summary>
+    <div class="fold-b">
   <h3>먹으면 안 되는 음식</h3>
   <p class="birth-sub">입덧 중이라도 아래 음식은 피하시는 편이 안전합니다. 날것이나 덜 익힌 음식에 있을 수 있는 리스테리아균과 톡소플라스마는 유산이나 사산의 원인이 될 수 있다고 영국 국민보건서비스가 안내하는데 대부분은 속까지 익히면 피할 수 있어서 「날것은 익혀서」를 먼저 기억하시면 됩니다.</p>
   <div class="tbl-wrap">
@@ -2057,7 +2148,12 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </table>
   </div>
   <p class="meta">카페인과 큰 생선은 나라마다 기준이 달라서 둘 다 적었습니다. 위에 모아 둔 지금 드시는 음식 가운데 이 표에 걸리는 것은 없습니다.</p>
+    </div>
+  </details>
 
+  <details class="fold">
+    <summary>배달음식 먹을 때 지킬 점<span class="fold-n">5가지</span></summary>
+    <div class="fold-b">
   <h3>배달음식</h3>
   <p class="birth-sub">배달음식도 드실 수 있습니다. 미국 식품의약국이 임신부에게 낸 안내도 배달음식을 피하라는 것이 아니라 뜨거운 음식은 받자마자 먹고 남기면 빨리 냉장하라는 내용이라서 아래 다섯 가지만 지키시면 됩니다.</p>
   <ul class="pts">
@@ -2067,6 +2163,8 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     <li><b class="pt-h">짠맛 줄이기</b>음식점 한 끼의 나트륨은 평균 1,522mg으로 집밥(1,031mg)보다 많고 임신부도 하루 2,300mg 아래가 기준입니다. 국가건강정보포털은 짠 찌개와 젓갈, 햄 같은 가공식품을 피하라고 하고 식약처는 소스를 부어 먹지 말고 찍어 먹으라고 합니다.</li>
     <li><b class="pt-h">재료가 궁금할 때</b>날달걀이 든 소스처럼 재료를 모르겠으면 주문하기 전에 물어보라고 미국 식품의약국이 안내하는데 배달앱의 요청사항이나 가게 전화로 물으시면 됩니다.</li>
   </ul>
+    </div>
+  </details>
 
   <details class="fold">
     <summary>이 절들의 출처<span class="fold-n">자료 43개</span></summary>
@@ -2116,7 +2214,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       <tr><td data-l="할 일">아내 단축근무<br>• 쓰고 있습니다</td><td data-l="하는 사람">아내</td><td data-l="기한">12주 0일인 <span class="dd" data-k="W12"></span>까지</td><td data-l="신청처와 준비물">아내 회사에 신청해서 쓰고 있습니다<br>• 급여는 그대로 받으면서 하루 2시간을 줄이는 제도라서 8시간 근무면 6시간만 일합니다<br>• 회사에서는 분만 예정일로 계산해서 12주 0일까지라고 했습니다<br>• 32주부터 다시 쓸 수 있고 유산이나 조산 위험 진단서가 있으면 임신 기간 내내 쓸 수 있습니다</td></tr>
       <tr><td data-l="할 일">국민행복카드 신청 (임신, 출산 진료비 100만 원)<br>• 11월 30일에 카드를 받고 바우처도 신청했습니다</td><td data-l="하는 사람">아내<br>• 「맘편한 임신」은 남편이 위임장을 받아 대신 신청할 수 있습니다</td><td data-l="기한">마쳤습니다<br>• 바우처 100만 원이 들어왔는지 졸업 진료인 <span class="dd" data-k="GRAD"></span> 전에 카드사 앱에서 확인하시면 됩니다</td><td data-l="신청처와 준비물">카드사 6곳(BC, 롯데, KB국민, 신한, 삼성, 현대)의 앱이나 전화, 정부24 「맘편한 임신」, 건강보험공단 가운데 한 곳에서 신청하시면 됩니다<br>• 신청 기한은 따로 없지만 카드를 받은 뒤 그 카드로 내는 진료비부터 바우처에서 빠지고 그 전에 낸 진료비는 나중에 돌려받을 수 없습니다<br>• 병원이 임신 정보를 온라인으로 올려 두었다면 서류 없이 카드사 전화로도 신청할 수 있습니다<br>• 바우처는 출산 전에 신청해서 분만 예정일로부터 2년인 2029년 7월 16일까지 아내의 모든 진료비(감기, 치과 포함)와 약값, 두 돌 전 아기의 진료비에 쓸 수 있습니다<br>• 결제할 때 「임신 바우처로 해 주세요」라고 말씀하시면 수납 직원이 카드 단말기의 할부개월 칸에 38을 넣어 바우처로 결제합니다. 일반 결제로 처리되면 카드 대금으로 나갑니다<br>• 남편 진료비, 영양제 같은 건강기능식품, 진단서나 기록 사본 같은 서류 발급비에는 쓸 수 없고 병원과 약국이 아닌 곳에서 쓰면 바우처가 아니라 일반 카드 결제가 됩니다<br>• 결제한 뒤 카드사 앱이나 결제 문자에서 바우처 잔액이 줄었는지 보시면 제대로 결제됐는지 알 수 있습니다</td></tr>
       <tr><td data-l="할 일">보건소 임산부 등록<br>• 수원시보건소에서 마쳤습니다</td><td data-l="하는 사람">아내</td><td data-l="기한">2027년 2월 전입 뒤 수정구보건소에 다시 등록</td><td data-l="신청처와 준비물">지금 주소인 수원에서 등록했고 임산부 수첩과 「임산부 먼저」 배지를 받았습니다<br>• 엽산제와 철분제는 보건소에서 받지 않았습니다. 엽산은 지금 드시는 임산부용 종합영양제로 챙기고 계시고 11월 30일에 선생님은 입덧으로 종합영양제를 먹기 힘든 동안에는 엽산만 챙기라고 하셨습니다. 철분은 16주 무렵 병원에 물어보시면 됩니다<br>• 분당제일이 첫 진료에 가져오라고 한 임신 초기 검사는 11월 30일에 난임센터에서 했기 때문에 보건소에서 따로 받지 않아도 됩니다<br>• 수원 구보건소 임산부 담당은 장안 031-5191-0181, 권선 031-5191-0379, 팔달 031-5191-0579, 영통 031-5191-0779입니다<br>• 2월에 금토동으로 전입하면 성남시 보건소 지원으로 바뀌기 때문에 수정구보건소에 다시 등록하고 임신성 당뇨 검사(24~28주)와 분만 전 혈액검사(34~36주)를 그곳에서 받습니다</td></tr>
-      <tr><td data-l="할 일">임산부 자동차 표지<br>• 수원시 표지를 받아 차에 붙였습니다</td><td data-l="하는 사람">남편이 대신 받을 수 있습니다<br>• 주민등록등본에 함께 있는 가족이면 됩니다</td><td data-l="기한">성남시 표지는 2027년 2월 전입 뒤</td><td data-l="신청처와 준비물">표지는 주소지 시군구에서 내 주기 때문에 지금 붙인 것은 수원시 표지입니다<br>• 수원시가 2024년 주차장 조례에 임산부 요금 감면을 새로 넣었다는 보도가 있는데 감면율은 확인하지 못했습니다<br>• 수원시 표지로 성남시 공영주차장 할인이 되는지도 확인하지 못해서 전입 뒤에 성남시 표지를 새로 받으시면 됩니다<br>• 전입 뒤에는 동주민센터, 수정구청 가정복지과, 수정구보건소 가운데 한 곳에 가서 신청합니다<br>• 신청서, 아내 신분증, 임신확인서(산모수첩도 됩니다), 차량등록증<br>• 차가 아내 명의가 아니면 가족관계증명서도 내야 합니다<br>• 성남시 공영주차장 요금이 50% 줄고 임산부 전용 주차구역에도 댈 수 있습니다<br>• 분만 예정일 뒤 6개월까지 쓸 수 있습니다</td></tr>
+      <tr><td data-l="할 일">임산부 자동차 표지<br>• 수원시 표지를 받아 차에 붙였습니다</td><td data-l="하는 사람">남편이 대신 받을 수 있습니다<br>• 주민등록등본에 함께 있는 가족이면 됩니다</td><td data-l="기한">성남시 표지는 2027년 2월 전입 뒤</td><td data-l="신청처와 준비물">표지는 주소지 시군구에서 내 주기 때문에 지금 차에 붙인 표지는 수원시 표지입니다<br>• 수원시가 2024년 주차장 조례에 임산부 요금 감면을 새로 넣었다는 보도가 있는데 감면율은 확인하지 못했습니다<br>• 수원시 표지로 성남시 공영주차장 할인이 되는지도 확인하지 못해서 전입 뒤에 성남시 표지를 새로 받으시면 됩니다<br>• 전입 뒤에는 동주민센터, 수정구청 가정복지과, 수정구보건소 가운데 한 곳에 가서 신청합니다<br>• 신청서, 아내 신분증, 임신확인서(산모수첩도 됩니다), 차량등록증<br>• 차가 아내 명의가 아니면 가족관계증명서도 내야 합니다<br>• 성남시 공영주차장 요금이 50% 줄고 임산부 전용 주차구역에도 댈 수 있습니다<br>• 분만 예정일 뒤 6개월까지 쓸 수 있습니다</td></tr>
       <tr><td data-l="할 일">임신확인서의 분만 예정일 확인<br>• 맞았습니다</td><td data-l="하는 사람">남편</td><td data-l="기한">확인했습니다</td><td data-l="신청처와 준비물">임신확인서에 적힌 예정일은 <span class="dd" data-k="EDD"></span>로 이 일정표와 같습니다<br>• 배우자 출산휴가를 시작할 수 있는 첫날(예정일 50일 전)과 경조사 신청서의 경조일도 이 날짜를 기준으로 잡습니다<br>• 날짜 계산은 <a href="#leave">휴가 계획</a> 화면에서 보시면 됩니다</td></tr>
       <tr><td data-l="할 일">분만 병원 첫 진료<br>• 조리원 계약은 마쳤습니다</td><td data-l="하는 사람">두 분</td><td data-l="기한">분당제일 첫 진료는 12월 29일(화) 오전 10시 10분 한성식 원장님으로 잡았습니다<br>• 판교 트리니티 조리원은 2주로 계약을 마치고 계약금 120만 원을 냈습니다</td><td data-l="신청처와 준비물">첫 진료에는 신분증과 임신 초기 혈액검사, 소변검사 결과지를 가져가시고 20~30분 먼저 도착해서 초진 상담을 받으시면 됩니다<br>• 결과지는 11월 30일에 난임센터에서 검사했고 졸업 진료인 <span class="dd" data-k="GRAD"></span>에 7월 시술 전 검사 결과지, 진료 기록 사본과 함께 받습니다<br>• 두 병원 비교와 의사 후기는 <a href="#hospital">분만 병원</a> 화면에 있습니다<br>• 트리니티에서 입소 전까지 하실 일은 <a href="#care">조리원과 어린이집</a> 화면에 적어 두었습니다</td></tr>
     </tbody>
@@ -2222,7 +2320,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       </tbody>
     </table>
     <ul class="pts">
-      <li class="b"><b class="pt-h">둘 다 6개월을 채우는 것이 좋습니다</b>6+6은 두 사람 가운데 짧게 쓴 사람의 개월 수만큼만 적용됩니다. 예를 들어 남편이 3개월만 쓰면 아내도 3개월치만 올려 받고 아내의 4~6개월째는 200만 원으로 돌아갑니다.</li>
+      <li class="b"><b class="pt-h">둘 다 6개월을 채워야 최대 금액을 받습니다</b>6+6은 두 사람 가운데 짧게 쓴 사람의 개월 수만큼만 적용됩니다. 예를 들어 남편이 3개월만 쓰면 아내도 3개월치만 올려 받고 아내의 4~6개월째는 200만 원으로 돌아갑니다.</li>
       <li><b class="pt-h">출산전후휴가 90일은 6+6에 들지 않습니다</b>출산전후휴가는 육아휴직이 아니기 때문에 아내의 6+6 기간은 육아휴직을 시작하는 날부터 계산합니다.</li>
       <li class="a"><b class="pt-h">차액은 나중에 소급해서 들어옵니다</b>두 번째 사람이 육아휴직을 시작하면 먼저 시작한 사람의 차액도 들어옵니다. 급여 신청은 각자 고용24에서 매달 하시면 됩니다.</li>
       <li><b class="pt-h">임신 중 육아휴직도 6+6에 듭니다</b>아내가 임신 중에 육아휴직을 먼저 쓰셔도 되지만 쓴 만큼 출생 뒤에 쓸 1년이 줄어듭니다.</li>
@@ -2279,13 +2377,27 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
 
 <section class="panel tabp" id="care" role="tabpanel" aria-labelledby="tab-care" tabindex="0" hidden>
   <h2>조리원과 어린이집</h2>
-  <p class="sec-desc">산후조리원은 임신 초기에 자리를 잡고 어린이집은 아기가 태어난 뒤에 신청하는데 둘 다 미리 알아 두시면 그때 가서 당황할 일이 줄어듭니다. 조리원은 두 분이 계약한 판교 트리니티를 중심으로 정리했고 어린이집은 2027년 2월에 들어갈 금토동 새 아파트 주변과 직장어린이집을 다뤘습니다.</p>
+  <p class="sec-desc" data-only="family">아기가 태어나고 2주 동안 지낼 판교 트리니티 산후조리원 정보를 정리해 두었습니다.</p>
+  <p class="sec-desc" data-only="couple">산후조리원은 임신 초기에 자리를 잡고 어린이집은 아기가 태어난 뒤에 신청하는데 둘 다 미리 알아 두시면 그때 가서 당황할 일이 줄어듭니다. 조리원은 두 분이 계약한 판교 트리니티를 중심으로 정리했고 어린이집은 2027년 2월에 들어갈 금토동 새 아파트 주변과 직장어린이집을 다뤘습니다.</p>
+
+  <div class="picked">
+    <div class="picked-top"><span class="picked-tag">2주 확정</span><p class="picked-h">판교 트리니티 산후조리원</p></div>
+    <dl class="read">
+      <dt>이용 기간</dt><dd>분당제일에서 퇴원하는 날(수술 4일 뒤)에 들어가서 2주(13박 14일) 동안 지냅니다.</dd>
+      <dt>위치와 전화</dt><dd>경기도 성남시 분당구 서판교로 150, 3층과 4층(판교동)에 있습니다. 전화는 031-606-3120입니다.</dd>
+      <dt>객실과 식사</dt><dd>PRESTIGE 2(12평) 방으로 예약했습니다. 하루 세 끼와 간식 세 번이 나오고, 모유수유 전문가가 매일 살펴 줍니다.</dd>
+      <dt>아기 돌봄</dt><dd>임산부 14명을 받는 작은 조리원이고 신생아실은 2:1로 돌봐 줍니다. 베베캠으로 아기를 언제든 볼 수 있고 소아과 전문의가 일주일에 두 번 옵니다.</dd>
+    </dl>
+  </div>
 
   <h3>조리원과 어린이집 일정</h3>
-  <p class="birth-sub">아래 그림은 38주 수술과 조리원 2주를 기준으로 그렸고 어린이집 입소는 2028년 3월 신학기로 잡았습니다. 산후도우미는 <a href="#helper">산후도우미</a> 화면에서 자세히 보실 수 있습니다.</p>
+  <p class="birth-sub">아래 그림은 38주 수술과 조리원 2주를 기준으로 그렸고 어린이집 입소는 2028년 3월 신학기로 잡았습니다.<span data-only="couple"> 산후도우미는 <a href="#helper">산후도우미</a> 화면에서 자세히 보실 수 있습니다.</span></p>
   <div class="g-wrap"><svg id="pc-care" class="g-svg" role="img"></svg></div>
   <div class="g-leg"><span><i class="g-l5"></i>알아보고 연락하는 때</span><span><i class="g-l6"></i>예약하거나 신청하는 때</span><span><i class="g-l1"></i>실제로 쓰거나 받는 때</span><span><i class="g-l7"></i>마감</span><span><i class="g-l8"></i>출산과 조리원 퇴소</span></div>
 
+  <details class="fold" id="care-detail" data-only="couple">
+    <summary>트리니티 계약 금액과 가격표, 할 일, 후기<span class="fold-n">부부 상세</span></summary>
+    <div class="fold-b">
   <h3>판교 트리니티 산후조리원</h3>
   <dl class="read">
     <dt>계약</dt><dd>12월 초에 계약금 120만 원을 내고 계약을 마쳤습니다.<br>방은 가예약 때 고른 PRESTIGE 2(12평)이고 기간은 2주(13박 14일)로 정해서 1,280만 원입니다. 2주 상품에는 보호자 식사권 3장이 붙습니다</dd>
@@ -2366,8 +2478,10 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </tbody>
   </table>
   <p class="meta">출처는 블라인드와 스레드의 글, 용산점을 이용한 유튜브 후기를 다룬 기사입니다. 개인 경험이라 두 분의 경우와 다를 수 있으니 판교점은 견학 때 직접 보시면 됩니다. 맘카페에서 「트리니티 판교」로 검색하면 후기가 더 나옵니다.</p>
+    </div>
+  </details>
 
-  <details class="fold">
+  <details class="fold" data-only="couple">
     <summary>분당과 판교의 다른 조리원<span class="fold-n">8곳</span></summary>
     <div class="fold-b">
       <table class="stk">
@@ -2387,6 +2501,9 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </div>
   </details>
 
+  <details class="fold" id="daycare-fold" data-only="couple">
+    <summary>어린이집 입소 대기 안내와 후보<span class="fold-n">출생신고 뒤 신청</span></summary>
+    <div class="fold-b">
   <h3>어린이집</h3>
   <div class="callout"><div class="co-h">어린이집 입소 대기는 태어난 뒤에 신청합니다</div>입소 대기는 아이의 주민등록번호가 나온 뒤에야 신청할 수 있어서 태아 때는 할 수 없습니다.<br>정부24 기준으로 대상이 만 0~5세 아동이고 아이사랑포털에 아기를 등록할 때 주민등록번호가 필요하기 때문입니다.<br>그래서 임신 중에는 어디에 넣을지 골라 두셨다가 출생신고를 한 날 바로 신청하시는 것이 가장 빠릅니다.</div>
 
@@ -2426,6 +2543,8 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </tbody>
   </table>
   <p class="meta">출처: <a href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/PTR000050386">정부24 어린이집 입소 대기 신청</a>, <a href="https://www.childcare.go.kr">아이사랑포털</a>, <a href="https://trinitycare.co.kr/pge/">트리니티 판교점 홈페이지</a>, 트리니티 판교점이 보내 준 가격표와 안내 글, 트리니티가 예약 회원에게 보낸 문자(2026년 12월), 판교점 연계 업체를 적은 블로그 후기(2026년 1월), 육아크루 공시, 성남시 산후조리비 보도(2024년). 아파트 세대수와 입주 시기는 분양 안내 기준입니다.</p>
+    </div>
+  </details>
 </section>
 
 <section class="panel tabp" id="helper" role="tabpanel" aria-labelledby="tab-helper" tabindex="0" hidden>
@@ -2619,7 +2738,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   <div class="cz">
     <div class="cz-txt">
       <div class="cz-say">
-        <p>찰콩이는 예비 아빠의 사촌누나 배 속에서 자라고 있는 딸의 태명입니다. 출산 예정일이 2027년 2월 13일이라 두 분의 아기에게는 다섯 달쯤 먼저 태어나는 육촌이 됩니다.</p>
+        <p>찰콩이는 예비 아빠의 사촌누나 배 속에서 자라고 있는 딸의 태명입니다. 출산 예정일이 2027년 2월 13일이라 우리 아기에게는 다섯 달쯤 먼저 태어나는 육촌이 됩니다.</p>
         <p>영상과 사진 3장은 임신 25주 4일에 찍은 입체초음파(아기의 얼굴과 몸을 입체로 보여 주는 초음파)인데 눈을 감은 얼굴과 볼에 댄 손, 입가에 가져간 손가락까지 또렷하게 보입니다. 영상은 8분 25초 길이로 입체 화면 사이사이에 흑백 초음파 화면이 섞여 있고 소리는 없습니다. 영상과 사진을 누르면 크게 볼 수 있습니다.</p>
       </div>
       <div class="cz-num">
@@ -2632,13 +2751,27 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </div>
     <div class="cz-ph" id="cz-ph"><div class="cz-v" id="cz-v"></div><div class="cz-c" id="cz-c"></div></div>
   </div>
-  <p class="meta">올리기 전에 찍은 기기, 시각, 위치 같은 사진 속 정보는 지웠습니다. 병원 서류가 함께 찍힌 사진은 서류가 보이지 않게 잘라 냈습니다.</p>
+  <p class="meta" data-only="couple">올리기 전에 찍은 기기, 시각, 위치 같은 사진 속 정보는 지웠습니다. 병원 서류가 함께 찍힌 사진은 서류가 보이지 않게 잘라 냈습니다.</p>
 </section>
 
 <section class="panel tabp" id="hospital" role="tabpanel" aria-labelledby="tab-hospital" tabindex="0" hidden>
   <h2>분만 병원</h2>
-  <p class="sec-desc">두 분은 분당제일여성병원으로 정했고 한성식 원장님 첫 진료를 12월 29일로 잡았습니다. 아래는 병원을 정하기 전에 분당차여성병원과 같은 기준으로 비교한 내용인데 병원 홈페이지, 병원이 공개한 비급여 가격표, 2026년에 올라온 출산 후기(분당제일 174건, 분당차 85건)와 맘카페 글을 보고 정리했습니다. 두 분 계획에 맞춰 38주 제왕절개를 기준으로 적었고 의사별 제왕절개 후기와 대기, 예약은 2023년 이후 블로그 글을 따로 모아 「제왕절개 담당의 후기」에 적어 두었습니다. <span class="ru">빨간 밑줄</span>을 그은 곳은 서둘러 하실 일이나 주의하실 점입니다.</p>
+  <p class="sec-desc" data-only="family">분만 병원은 분당제일여성병원으로 정했고, 한성식 원장님 첫 진료를 12월 29일로 예약해 두었습니다.</p>
+  <p class="sec-desc" data-only="couple">두 분은 분당제일여성병원으로 정했고 한성식 원장님 첫 진료를 12월 29일로 잡았습니다. 아래는 병원을 정하기 전에 분당차여성병원과 같은 기준으로 비교한 내용인데 병원 홈페이지, 병원이 공개한 비급여 가격표, 2026년에 올라온 출산 후기(분당제일 174건, 분당차 85건)와 맘카페 글을 보고 정리했습니다. 두 분 계획에 맞춰 38주 제왕절개를 기준으로 적었고 의사별 제왕절개 후기와 대기, 예약은 2023년 이후 블로그 글을 따로 모아 「제왕절개 담당의 후기」에 적어 두었습니다. <span class="ru">빨간 밑줄</span>을 그은 곳은 서둘러 하실 일이나 주의하실 점입니다.</p>
 
+  <div class="picked">
+    <div class="picked-top"><span class="picked-tag">확정</span><p class="picked-h">분당제일여성병원 (한성식 원장님)</p></div>
+    <dl class="read">
+      <dt>첫 진료</dt><dd>12월 29일(화) 오전 10시 10분에 예약해 두었습니다. 이날 1차 기형아 검사와 NIPT를 함께 받습니다.</dd>
+      <dt>위치와 전화</dt><dd>분당 서현동에 있어 트리니티 조리원에서 직선으로 2.7km 거리입니다. 전화는 031-725-8500입니다.</dd>
+      <dt>입원과 면회</dt><dd>제왕절개는 4박 5일 동안 입원하고 수술 4일 뒤에 퇴원합니다. 신생아실 창문 면회는 오전 11시 반과 저녁 6시 반 무렵입니다.</dd>
+      <dt>특징과 주차</dt><dd>진료 때마다 담당 원장님이 직접 초음파를 봐 주시고 산과, 마취과 전문의가 24시간 병원에 있습니다. 주차는 길 건너 CGV 건물에서 외래 3시간, 입원 보호자 차 1대가 무료입니다.</dd>
+    </dl>
+  </div>
+
+  <details class="fold" id="hosp-research" data-only="couple">
+    <summary>병원 고를 때 조사한 비교와 의사 후기<span class="fold-n">두 병원 비교, 의사 24명</span></summary>
+    <div class="fold-b">
   <h3>두 병원 비교</h3>
   <table class="stk">
     <thead><tr><th>항목</th><th>분당제일여성병원</th><th>분당차여성병원</th></tr></thead>
@@ -3374,8 +3507,10 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </tbody>
   </table>
   <p class="meta">분당차는 신생아 중환자실이 있지만 자리가 없던 때도 있었습니다. <span class="ru">2026년 5월에 33주 조산 진통이 온 산모는 자리가 없어서 일산차병원으로 옮겨 낳았습니다.</span> 2026년 10월에는 전치태반 산모가 인큐베이터 자리가 없어서 36주까지 기다린 일도 있습니다. 켈로이드 체질인 산모가 수술 뒤 72시간 안에 켈로이드 방사선 치료를 받았다는 후기도 3건 있습니다. 주말에는 치료가 안 됐다는 산모가 있으니 금요일에 수술한다면 미리 물어보시는 편이 좋습니다.</p>
+    </div>
+  </details>
 
-  <details class="fold">
+  <details class="fold" data-only="couple">
     <summary>조사 방법과 출처<span class="fold-n">블로그 글 1,362건</span></summary>
     <div class="fold-b">
       <ul class="cl">
@@ -3531,7 +3666,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
       <h3>첫 진료 질문</h3>
       <ul class="pts n">
         <li><b class="pt-h">담당 선생님과 수술 날짜</b>인기 원장님은 임신 6~13주에 이미 출산 달 자리가 찼다는 글이 여럿인데 두 분은 11월 19일에 전화해서 한성식 원장님 첫 진료를 12월 29일로 잡았습니다(예정일 <span class="dd" data-k="EDD"></span>). 계획 수술 날은 한성식 원장님이 수술하는 요일로 잡기 때문에 첫 진료 때 수술 날짜를 언제 정해 주는지 물어보시면 됩니다.</li>
-        <li class="b"><b class="pt-h">진통이 먼저 오면</b><span class="ru">계획 수술 날이 되기 전에 밤이나 주말에 진통이 오거나 양수가 터지면 당직 원장님이 수술합니다.</span> 그럴 때 주치의를 기다릴 수 있는지, 기다린다면 얼마나 기다리는지 물어 두시면 좋습니다.</li>
+        <li class="b"><b class="pt-h">진통이 먼저 오면</b><span class="ru">계획 수술 날이 되기 전에 밤이나 주말에 진통이 오거나 양수가 터지면 당직 원장님이 수술합니다.</span> 그럴 때 주치의를 기다릴 수 있는지, 기다린다면 얼마나 기다리는지 미리 확인해 둡니다.</li>
         <li class="b"><b class="pt-h">1인실</b>수술 날 1인실이 없으면 어떻게 하는지, 첫 수술 시간으로 잡으면 고를 수 있는 방이 많은지와 함께 일일조리원을 아직 하는지도 물어보시기 바랍니다.</li>
         <li class="a"><b class="pt-h">회사 제휴 할인</b>시험관 할인은 해당하지 않기 때문에 두 분에게 남는 할인은 출산교실 10%와 회사 제휴 10%입니다. <span class="ru">두 분 회사가 제휴사인지 물어보시고 제휴사라면 미리 등록해서 니프티 같은 비급여 검사부터 10% 할인을 받으시면 됩니다.</span></li>
         <li class="b"><b class="pt-h">아기를 옮겨야 할 때</b><span class="ru">아기를 어느 병원으로 옮기는지, 누가 같이 가는지, 엄마는 언제 따라갈 수 있는지 물어보시기 바랍니다.</span></li>
@@ -3545,7 +3680,7 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
     </div>
   </details>
 
-  <details class="fold">
+  <details class="fold" data-only="couple">
     <summary>분당차여성병원 상세<span class="fold-n">후기 85건</span></summary>
     <div class="fold-b">
       <ul class="pts">
@@ -4509,11 +4644,30 @@ function renderFood(){
 function fillDates(){ $$('.dd').forEach(function(s){ s.textContent=D[s.getAttribute('data-k')]||''; }); }
 function renderAll(){ compute(); var EV=events(); fillDates(); renderScale(); renderSize(); renderFood(); renderGantt(); renderPlans(); renderTimeline(EV); renderRiskTable(); lastW=-1; renderChart(); renderAlbum(); }
 /* 탭 — 화면 열네 개 가운데 하나만 보인다. 탭 다섯 개로 고르고, 화면이 둘 이상인 탭은 항목 줄에서 고른다.
-   주소의 # 로도 열 수 있고, 안쪽 링크가 숨은 화면을 가리키면 그 화면을 먼저 연다 */
+   가족 보기(기본)에서는 가족에게 필요한 7개 화면만 열고, 부부 전체 보기에서는 14개 화면을 모두 연다 */
 var GROUPS=[{id:'home',panels:['top']},{id:'plan',panels:['timeline','leave']},
-            {id:'preg',panels:['risk','why','weekly','meds','size','food']},
-            {id:'prep',panels:['support','care','helper','hospital']},{id:'photo',panels:['album']}];
-var NAVT=$$('.nav-tab'), SUBT=$$('.sub-tab'), SUBROWS=$$('.sub-tabs'), SUBBAR=$('.subbar'), PANELS=$$('.tabp');
+            {id:'preg',panels:['size','food','weekly','meds','why','risk']},
+            {id:'prep',panels:['hospital','care','helper','support']},{id:'photo',panels:['album']}];
+var COUPLE_ONLY={leave:1,weekly:1,meds:1,why:1,risk:1,helper:1,support:1};
+var NAVT=$$('.nav-tab'), SUBT=$$('.sub-tab'), SUBROWS=$$('.sub-tabs'), SUBBAR=$('.subbar'), MOBBAR=$('#mob-bar'), PANELS=$$('.tabp');
+var ROOT=document.documentElement, TKEY='ivf-theme', VKEY='ivf-view';
+function viewNow(){ return ROOT.getAttribute('data-view')==='all'?'all':'family'; }
+function visiblePanels(g){ return viewNow()==='all'?g.panels:g.panels.filter(function(p){ return !COUPLE_ONLY[p]; }); }
+function paintView(){ var v=viewNow(); $$('.view-b').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-view-set')===v?'true':'false'); }); }
+function setView(v,save){
+  v=(v==='all')?'all':'family';
+  ROOT.setAttribute('data-view',v);
+  if(save){ try{ localStorage.setItem(VKEY,v); }catch(e){} }
+  paintView();
+  if(v==='family' && COUPLE_ONLY[CUR]){
+    var g=groupOf(CUR), vp=g?visiblePanels(g):[];
+    showTab(vp.length?vp[0]:'top',false,false);
+  } else {
+    var cg=groupOf(CUR);
+    if(cg) SUBBAR.hidden=visiblePanels(cg).length<2;
+    buildToc(CUR);
+  }
+}
 /* 화면 안 차례 — 지금 화면의 절 제목(화면 제목을 뺀 h2 와 h3, 펼쳐보기 안은 빼고)을 왼쪽에 모은다. 절이 셋 미만이면 두지 않는다.
    제목에 id 가 없으면 붙인다. 누르면 아래의 페이지 안 링크 처리(openTarget)가 그 절로 옮긴다 */
 var TOC=$('#toc'), TOCBOX=$('.tabbox'), CUR='top', tocHeads=[], tocLinks=[];
@@ -4542,8 +4696,10 @@ window.addEventListener('scroll',function(){ if(tocTick) return; tocTick=true; r
 function groupOf(id){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].panels.indexOf(id)>=0) return GROUPS[i]; } return null; }
 function showTab(id,focus,keepScroll){
   var g=groupOf(id); if(!g) return false;
+  if(COUPLE_ONLY[id] && viewNow()==='family'){ ROOT.setAttribute('data-view','all'); paintView(); }
   NAVT.forEach(function(b){ var on=b.getAttribute('data-group')===g.id; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; });
-  SUBBAR.hidden=g.panels.length<2;
+  if(MOBBAR) MOBBAR.hidden=(id==='top');
+  SUBBAR.hidden=visiblePanels(g).length<2;
   SUBROWS.forEach(function(r){ r.hidden=r.getAttribute('data-group')!==g.id; });
   var btn=null;
   SUBT.forEach(function(b){ var on=b.getAttribute('aria-controls')===id; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; if(on) btn=b; });
@@ -4559,7 +4715,8 @@ function showTab(id,focus,keepScroll){
 }
 function showGroup(gid,focus){
   for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].id===gid){
-    var ok=showTab(GROUPS[i].panels[0],false,false);
+    var vp=visiblePanels(GROUPS[i]);
+    var ok=showTab(vp.length?vp[0]:GROUPS[i].panels[0],false,false);
     if(ok&&focus){ var b=$('.nav-tab[data-group="'+gid+'"]'); if(b) b.focus(); }
     return ok;
   } }
@@ -4585,6 +4742,7 @@ SUBROWS.forEach(function(row){
 function openTarget(id,fromClick){
   var tgt=id&&document.getElementById(id); if(!tgt) return false;
   var pnl=tgt.closest('.tabp'); if(!pnl) return false;
+  if((COUPLE_ONLY[pnl.id] || tgt.closest('[data-only="couple"]')) && viewNow()==='family'){ ROOT.setAttribute('data-view','all'); paintView(); }
   showTab(pnl.id,false,tgt!==pnl);
   for(var d=tgt; d && d!==pnl; d=d.parentElement){ if(d.tagName==='DETAILS') d.open=true; }
   if(tgt!==pnl){
@@ -4619,13 +4777,13 @@ document.addEventListener('keydown',function(ev){
 });
 
 /* 화면 밝기 — 고른 값을 뿌리에 찍고 기억한다. 고르지 않았으면 기기 설정을 따른다 */
-var ROOT=document.documentElement, TKEY='ivf-theme';
 var MQ=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function themeNow(){ var t=ROOT.getAttribute('data-theme'); if(t==='light'||t==='dark') return t; return (MQ&&MQ.matches)?'dark':'light'; }
 function paintTheme(){ var t=themeNow(); $$('.theme-b').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-theme-set')===t?'true':'false'); }); }
 $$('.theme-b').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-theme-set'); ROOT.setAttribute('data-theme',t); try{ localStorage.setItem(TKEY,t); }catch(e){} paintTheme(); }); });
+$$('.view-b').forEach(function(b){ b.addEventListener('click',function(){ setView(b.getAttribute('data-view-set'),true); }); });
 if(MQ&&MQ.addEventListener) MQ.addEventListener('change',paintTheme);
-paintTheme();
+paintTheme(); paintView();
 
 renderAll(); watchChart();
 /* 사진 목록처럼 방금 그려진 제목이 있으니 차례를 한 번 더 만든다 */
