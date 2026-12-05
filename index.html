@@ -866,10 +866,418 @@ table.stk td:first-child{word-break:keep-all;overflow-wrap:anywhere}
   :is(table.stk:has(th:nth-child(4)),#hospital table.stk) td.num,:is(table.stk:has(th:nth-child(4)),#hospital table.stk) td.dt{font-size:16px}
   .fold-b :is(table.stk:has(th:nth-child(4)),#hospital table.stk) tr{box-shadow:0 0 0 1px var(--hair)}
 }
+
+/* === SIGNATURE RENEWAL: EDITORIAL FAMILY STORYBOOK (data-view="family") === */
+:root[data-view="family"] #nav,
+:root[data-view="family"] > body > .wrap,
+:root[data-view="family"] .wrap{display:none!important}
+:root[data-view="family"] body{padding-bottom:0}
+:root[data-view="all"] .st-nav,
+:root[data-view="all"] #story{display:none!important}
+
+/* Minimal floating editorial top bar (family mode) */
+.st-nav{position:sticky;top:0;z-index:100;margin:0 -16px;padding:10px max(16px,calc((100% + 32px - 1140px)/2));
+  background:color-mix(in srgb,var(--ground) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--hair2);display:flex;align-items:center;gap:12px}
+.st-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:17px;font-weight:800;letter-spacing:-.025em;margin-right:auto}
+.st-brand-dot{width:26px;height:26px;border-radius:9px;background:var(--a-bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.st-brand-dot svg{width:16px;height:16px}
+.st-links{display:none;align-items:center;gap:4px}
+.st-links a{text-decoration:none;color:var(--ink2);font-size:14.5px;font-weight:700;padding:7px 12px;border-radius:var(--r-pill);transition:background .15s,color .15s}
+.st-links a:hover{background:var(--sunk);color:var(--a)}
+.st-acts{display:inline-flex;align-items:center;gap:6px}
+.st-icon-btn{appearance:none;border:1px solid var(--hair);background:var(--card);color:var(--ink2);width:38px;height:38px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,color .15s}
+.st-icon-btn:hover{border-color:var(--a-bd);color:var(--a)}
+.st-icon-btn svg{width:18px;height:18px}
+.st-mode-btn{appearance:none;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:750;
+  padding:8px 14px;min-height:38px;border-radius:var(--r-pill);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(78,74,143,.06);transition:border-color .15s,background .15s}
+.st-mode-btn:hover{border-color:var(--a-bd);background:var(--a-tint);color:var(--a)}
+@media(min-width:900px){.st-links{display:inline-flex}}
+
+/* Main Storybook container */
+.story{max-width:1140px;margin:20px auto 72px;display:flex;flex-direction:column;gap:34px}
+@media(max-width:760px){.story{margin:12px auto 52px;gap:24px}}
+
+/* Chapter headings */
+.st-ch-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:0 4px 14px}
+.st-ch-k{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--a);text-transform:uppercase;display:block;margin-bottom:3px}
+.st-ch-h{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:0;color:var(--ink)}
+.st-ch-sub{font-size:15px;color:var(--ink2);margin:0}
+@media(max-width:760px){.st-ch-h{font-size:21px}}
+
+/* Chapter 1: Magazine Cover Bento */
+.st-cover{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
+@media(min-width:960px){.st-cover{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}}
+
+.st-hero{position:relative;overflow:hidden;border-radius:26px;padding:28px 28px 24px;
+  background:var(--hero);box-shadow:var(--float),inset 0 0 0 1px rgba(109,104,184,.12);
+  display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+@media(max-width:760px){.st-hero{padding:22px 20px 20px;border-radius:22px;gap:16px}}
+.st-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(109,104,184,.14),transparent 70%);pointer-events:none}
+.st-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;position:relative;z-index:1}
+.st-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);
+  font-size:13.5px;font-weight:800;background:color-mix(in srgb,var(--card) 78%,transparent);color:var(--a)}
+.st-pill.dday{background:var(--a);color:var(--card)}
+.st-ga-wrap{position:relative;z-index:1}
+.st-ga-label{font-size:14.5px;font-weight:700;color:var(--ink2);display:block;margin-bottom:4px}
+.st-ga{font-size:clamp(48px,5.6vw,70px);font-weight:850;letter-spacing:-.048em;line-height:1.05;color:var(--ink);margin:0}
+.st-edd{font-size:15.5px;font-weight:700;color:var(--ink2);margin:10px 0 0;line-height:1.5}
+
+/* 40-week horizontal journey bar */
+.st-prog{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.st-track{position:relative;height:10px;border-radius:99px;background:color-mix(in srgb,var(--card) 72%,transparent);overflow:visible}
+.st-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a-fill),var(--a));position:relative;min-width:14px;transition:width .4s ease}
+.st-fill::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;
+  background:var(--card);border:3.5px solid var(--a);box-shadow:0 2px 8px rgba(78,74,143,.32)}
+.st-ticks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink3)}
+.st-ticks b{color:var(--a)}
+
+/* Fruit strip inside hero */
+.st-fruit{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;
+  background:color-mix(in srgb,var(--card) 82%,transparent);text-decoration:none;color:var(--ink);cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.st-fruit:hover{background:var(--card)}
+.st-fruit-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.st-fruit-t b{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);word-break:keep-all}
+.st-fruit-t small{font-size:14.5px;line-height:1.45;color:var(--ink2);word-break:keep-all}
+.st-fruit-go{width:18px;height:18px;color:var(--a);flex:none}
+
+/* Right Photo Cover Card (Latest Ultrasound + Heartbeat ECG) */
+.st-photo-hero{position:relative;border-radius:26px;overflow:hidden;background:#14131D;color:#F8F7FC;min-height:330px;
+  display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--float)}
+@media(max-width:760px){.st-photo-hero{border-radius:22px;min-height:280px}}
+.st-photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .5s ease}
+.st-photo-hero:hover .st-photo-img{transform:scale(1.03)}
+.st-photo-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,15,24,.56) 0%,rgba(16,15,24,.06) 38%,rgba(16,15,24,.8) 68%,rgba(16,15,24,.95) 100%);pointer-events:none}
+.st-ph-top{position:relative;z-index:2;padding:18px 18px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st-bpm{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;
+  background:rgba(24,22,36,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);font-size:13.5px;font-weight:800;color:#FFFFFF}
+.st-ecg{width:34px;height:16px;overflow:visible}
+.st-ecg path{fill:none;stroke:#F48FB1;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:64;stroke-dashoffset:64;animation:st-ecg 2.2s ease-in-out infinite}
+@keyframes st-ecg{0%{stroke-dashoffset:64;opacity:.5}45%{stroke-dashoffset:0;opacity:1}80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-64;opacity:.4}}
+@media(prefers-reduced-motion:reduce){.st-ecg path{animation:none;stroke-dashoffset:0}}
+.st-ph-tag{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:12.5px;font-weight:750;color:#F3F1FA}
+.st-ph-bot{position:relative;z-index:2;padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.st-ph-title{font-size:20px;font-weight:800;margin:0;line-height:1.3;color:#FFFFFF}
+.st-ph-meta{font-size:14px;color:rgba(242,240,250,.84);margin:0;line-height:1.45}
+.st-ph-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.st-ph-btn{appearance:none;border:0;font:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:99px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:transform .15s,background .15s}
+.st-ph-btn.pri{background:#FFFFFF;color:#1D1B2A}
+.st-ph-btn.pri:hover{background:#EAE8FA}
+.st-ph-btn.sec{background:rgba(255,255,255,.18);color:#FFFFFF;border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.st-ph-btn.sec:hover{background:rgba(255,255,255,.28)}
+
+/* Chapter 2: Bento Row (Next Milestone + Confirmed Hospital/Care) */
+.st-bento2{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch}
+@media(min-width:860px){.st-bento2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}}
+.st-card{background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:var(--edge);display:flex;flex-direction:column;gap:12px}
+.st-card.butter{background:var(--y-bg);box-shadow:none}
+.st-card.mint{background:var(--g-bg);box-shadow:none}
+.st-badge{display:inline-flex;align-items:center;align-self:flex-start;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:800}
+.st-badge.y{background:var(--y);color:var(--card)}
+.st-badge.g{background:var(--g);color:var(--card)}
+.st-next-date{font-size:15.5px;font-weight:800;color:var(--y);margin:2px 0 0}
+.st-next-t{font-size:24px;font-weight:850;letter-spacing:-.025em;line-height:1.25;margin:0;color:var(--ink);word-break:keep-all}
+.st-next-w{font-size:15.5px;color:var(--ink2);margin:0;line-height:1.55}
+
+.st-care-rows{display:grid;grid-template-columns:1fr;gap:10px;margin-top:2px}
+@media(min-width:560px){.st-care-rows{grid-template-columns:1fr 1fr;gap:12px}}
+.st-care-box{background:color-mix(in srgb,var(--card) 78%,transparent);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.st-care-k{font-size:12.5px;font-weight:800;color:var(--g)}
+.st-care-v{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.st-care-d{font-size:14px;color:var(--ink2);line-height:1.45;word-break:keep-all}
+
+/* Clean quiet disclosure inside storybook */
+.st-more{margin-top:4px;border-radius:16px;background:var(--card);border:1px solid var(--hair)}
+.st-card.mint .st-more{background:color-mix(in srgb,var(--card) 72%,transparent);border-color:transparent}
+.st-more>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14.5px;font-weight:750;color:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st-more>summary::-webkit-details-marker{display:none}
+.st-more>summary::after{content:"펼쳐보기";font-size:13px;font-weight:750;color:var(--a);flex:none}
+.st-more[open]>summary::after{content:"접기"}
+.st-more-b{padding:4px 16px 16px;border-top:1px solid var(--hair2);font-size:15px;line-height:1.7;color:var(--ink2)}
+.st-more-b p{font-size:15px;line-height:1.7;margin:8px 0}
+.st-more-b b{color:var(--ink)}
+
+/* Chapter 3: Photo Gallery Strip + Cousin Spotlight */
+.st-gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,74%);gap:14px;overflow-x:auto;padding:2px 2px 10px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+@media(min-width:860px){.st-gal{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding:0}}
+.st-gal-card{appearance:none;border:0;padding:0;text-align:left;font:inherit;cursor:pointer;background:var(--card);border-radius:20px;
+  overflow:hidden;box-shadow:var(--edge);display:flex;flex-direction:column;scroll-snap-align:start;transition:transform .2s,box-shadow .2s}
+.st-gal-card:hover{transform:translateY(-3px);box-shadow:var(--float)}
+.st-gal-imgw{position:relative;aspect-ratio:4/3;background:#1A1924;overflow:hidden;width:100%}
+.st-gal-imgw img{width:100%;height:100%;object-fit:cover;display:block}
+.st-gal-vtag{position:absolute;right:10px;bottom:10px;background:rgba(18,17,28,.78);color:#FFFFFF;font-size:12.5px;font-weight:800;
+  padding:4px 10px;border-radius:99px}
+.st-gal-cap{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.st-gal-dt{font-size:12.5px;font-weight:750;color:var(--a)}
+.st-gal-t{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.st-gal-n{font-size:13.5px;color:var(--ink2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+
+.st-cousin{margin-top:16px;background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--edge);display:flex;flex-direction:column;gap:14px}
+.st-cz-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.st-cz-h{font-size:18px;font-weight:800;margin:0;color:var(--ink)}
+.st-cz-meta{font-size:14.5px;color:var(--ink2);margin:2px 0 0}
+.st-cz-pills{display:flex;flex-wrap:wrap;gap:8px}
+.st-cz-p{padding:5px 12px;border-radius:99px;font-size:13.5px;font-weight:800;background:var(--a-bg);color:var(--a)}
+.st-cz-p.y{background:var(--y-bg);color:var(--y)}
+.st-cz-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:680px){.st-cz-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.st-cz-btn{appearance:none;border:0;padding:0;cursor:pointer;position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#1A1924}
+.st-cz-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.st-cz-btn:hover img{transform:scale(1.04)}
+
+/* Chapter 4: Food Board */
+.st-food-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.st-food-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:16px}}
+.st-fcol{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:var(--edge);display:flex;flex-direction:column;gap:12px}
+.st-fcol-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+.st-fcol-n{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--a-bg);color:var(--a)}
+.st-fcol.mid .st-fcol-n{background:var(--y-bg);color:var(--y)}
+.st-fcol.no .st-fcol-n{background:var(--b-bg);color:var(--b)}
+.st-fcol-note{font-size:13.5px;color:var(--ink2);margin:-6px 0 0;line-height:1.45}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.st-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:14px;background:var(--sunk);
+  font-size:15px;font-weight:750;color:var(--ink);margin:0}
+.st-fcol.ok .st-chip{background:var(--a-tint)}
+.st-fcol.mid .st-chip{background:var(--y-bg)}
+.st-fcol.no .st-chip{background:var(--b-bg);color:var(--b)}
+.st-chip svg{width:28px;height:28px;flex:none}
+
+/* Chapter 5: Editorial Vertical Journey Spine */
+.st-spine-wrap{background:var(--card);border-radius:24px;padding:24px 26px;box-shadow:var(--edge)}
+@media(max-width:760px){.st-spine-wrap{padding:20px 18px}}
+.st-spine{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.st-spine::before{content:"";position:absolute;left:11px;top:16px;bottom:16px;width:2px;background:var(--hair)}
+.st-node{position:relative;padding:10px 12px 10px 36px;margin:0;border-radius:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.st-node::before{content:"";position:absolute;left:6px;top:18px;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--a-bd);z-index:1}
+.st-node.done{opacity:.66}
+.st-node.done::before{background:var(--a-bd);border-color:var(--a-bd)}
+.st-node.next{background:var(--y-bg);padding-top:14px;padding-bottom:14px;margin:6px 0}
+.st-node.next::before{left:5px;top:21px;width:14px;height:14px;background:var(--y);border:3px solid var(--card);box-shadow:0 0 0 4px rgba(134,98,16,.2)}
+.st-n-dt{font-size:14.5px;font-weight:800;color:var(--a);min-width:118px;flex:none}
+.st-node.done .st-n-dt{color:var(--ink3)}
+.st-node.next .st-n-dt{color:var(--y)}
+.st-n-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.st-n-t{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.4;word-break:keep-all}
+.st-n-w{font-size:14px;color:var(--ink2);line-height:1.45}
+.st-n-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;background:var(--y);color:var(--card);vertical-align:1px}
+.st-node.done .st-n-tag{background:var(--c-bg);color:var(--c)}
+
+/* Inline 40-week fruit preview inside storybook disclosure */
+.st-sz-grid{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+.st-sz-grid li{margin:0;background:var(--ground);border-radius:14px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.st-sz-grid li.now{background:var(--y-bg)}
+.st-sz-grid span{font-size:12.5px;font-weight:800;color:var(--ink3)}
+.st-sz-grid li.now span{color:var(--y)}
+.st-sz-grid b{font-size:14px;font-weight:800;color:var(--ink)}
+.st-sz-grid small{font-size:12.5px;color:var(--ink2)}
+
+/* Chapter 6: Warm Footer */
+.st-foot{text-align:center;padding:24px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink2)}
+.st-foot p{margin:0;max-width:560px;font-size:15px;line-height:1.75}
+.st-foot-meta{font-size:13.5px;color:var(--ink3)}
+
 </style>
 <script>try{var t0=localStorage.getItem('ivf-theme');if(t0==='light'||t0==='dark')document.documentElement.setAttribute('data-theme',t0);var qv=new URLSearchParams(location.search).get('view'),v0=(qv==='all'||qv==='family')?qv:localStorage.getItem('ivf-view');document.documentElement.setAttribute('data-view',v0==='all'?'all':'family');}catch(e){document.documentElement.setAttribute('data-view','family');}</script>
 </head>
 <body>
+<header class="st-nav" id="st-nav" aria-label="가족 스토리북 메뉴">
+  <a class="st-brand" href="#st-cover">
+    <span class="st-brand-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--card)" stroke-width="2"/><circle cx="8" cy="8" r="5" fill="none" stroke="var(--a-fill)" stroke-width="2" stroke-linecap="round" stroke-dasharray="11 31" transform="rotate(-90 8 8)"/></svg></span>
+    <span>우리 아기 280일</span>
+  </a>
+  <nav class="st-links" aria-label="이야기 차례">
+    <a href="#st-cover">오늘</a>
+    <a href="#st-album">사진과 영상</a>
+    <a href="#st-food">입덧 음식</a>
+    <a href="#st-journey">큰 일정</a>
+  </nav>
+  <div class="st-acts">
+    <button type="button" class="st-icon-btn" id="st-theme-toggle" aria-label="밝게 또는 어둡게 전환" title="화면 밝기 전환">
+      <svg id="st-theme-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 11.8A6.5 6.5 0 0 1 8.2 3.5a6.5 6.5 0 1 0 8.3 8.3z"/></svg>
+    </button>
+    <button type="button" class="st-mode-btn" id="st-to-couple">부부 노트 열기</button>
+  </div>
+</header>
+
+<main class="story" id="story" aria-label="가족 스토리북">
+  <!-- Chapter 1: Editorial Cover Bento -->
+  <section class="st-cover" id="st-cover">
+    <div class="st-hero">
+      <div class="st-pills">
+        <span class="st-pill">우리 아기를 기다리는 중</span>
+        <span class="st-pill dday" id="st-dday"></span>
+      </div>
+      <div class="st-ga-wrap">
+        <span class="st-ga-label">오늘 아기는</span>
+        <h2 class="st-ga" id="st-ga"></h2>
+        <p class="st-edd" id="st-edd"></p>
+      </div>
+      <div class="st-prog" aria-label="40주 진행 정도">
+        <div class="st-track"><div class="st-fill" id="st-fill"></div></div>
+        <div class="st-ticks"><span>이식</span><b id="st-tick-now"></b><span>12주 안정기</span><span>20주</span><span>출산</span></div>
+      </div>
+      <button type="button" class="st-fruit" id="st-fruit-btn">
+        <span id="st-fruit-ic"></span>
+        <span class="st-fruit-t"><b id="st-fruit-t"></b><small id="st-fruit-d"></small></span>
+        <svg class="st-fruit-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="st-photo-hero" id="st-photo-hero">
+      <img class="st-photo-img" id="st-ph-img" src="album/2026-11-30-us-1.jpg" alt="가장 최근 초음파 사진">
+      <div class="st-photo-scrim"></div>
+      <div class="st-ph-top">
+        <span class="st-bpm">
+          <svg class="st-ecg" viewBox="0 0 42 18" aria-hidden="true"><path d="M1 10h9l3-7 4 13 3-9 3 3h18"/></svg>
+          <span id="st-bpm-t">158 bpm</span>
+        </span>
+        <span class="st-ph-tag" id="st-ph-tag">최근 초음파</span>
+      </div>
+      <div class="st-ph-bot">
+        <h3 class="st-ph-title" id="st-ph-title">심장박동 초음파</h3>
+        <p class="st-ph-meta" id="st-ph-meta">11월 30일, 아기 크기 1.42cm로 건강하게 뛰고 있습니다</p>
+        <div class="st-ph-btns">
+          <button type="button" class="st-ph-btn pri" id="st-open-photo">사진 크게 보기</button>
+          <button type="button" class="st-ph-btn sec" id="st-open-video">심장박동 영상 보기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Next Milestone + Confirmed Care -->
+  <section class="st-bento2" aria-label="다음 일정과 확정된 병원, 조리원">
+    <div class="st-card butter" id="st-next-card">
+      <span class="st-badge y" id="st-next-left">다음 만남</span>
+      <p class="st-next-date" id="st-next-date"></p>
+      <h3 class="st-next-t" id="st-next-t"></h3>
+      <p class="st-next-w" id="st-next-w"></p>
+    </div>
+
+    <div class="st-card mint" id="st-care-card">
+      <span class="st-badge g">확정된 병원과 조리원</span>
+      <div class="st-care-rows">
+        <div class="st-care-box">
+          <span class="st-care-k">분만 병원</span>
+          <span class="st-care-v">분당제일여성병원</span>
+          <span class="st-care-d">한성식 원장님, 12월 29일 오전 10시 10분 첫 진료</span>
+        </div>
+        <div class="st-care-box">
+          <span class="st-care-k">산후조리원</span>
+          <span class="st-care-v">판교 트리니티 (2주 확정)</span>
+          <span class="st-care-d">퇴원 날 바로 입소, 신생아실 2:1 돌봄과 베베캠</span>
+        </div>
+      </div>
+      <details class="st-more">
+        <summary>위치, 전화번호, 면회 시간 자세히 보기</summary>
+        <div class="st-more-b">
+          <p><b>분당제일여성병원</b>: 분당 서현동 (031-725-8500). 제왕절개는 4박 5일 입원하고, 신생아실 창문 면회는 오전 11시 반과 저녁 6시 반 무렵입니다. 주차는 길 건너 CGV 건물에서 외래 3시간, 입원 보호자 차 1대가 무료입니다.</p>
+          <p><b>판교 트리니티 산후조리원</b>: 성남시 분당구 서판교로 150, 3층과 4층 (031-606-3120). PRESTIGE 2(12평) 방으로 2주 예약했고, 임산부 14명 소규모로 소아과 전문의가 일주일에 두 번 옵니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Photo & Video Chronicle -->
+  <section id="st-album">
+    <div class="st-ch-head">
+      <div>
+        <span class="st-ch-k">ALBUM</span>
+        <h2 class="st-ch-h">우리 아기 사진과 영상</h2>
+      </div>
+      <p class="st-ch-sub" id="st-alb-cnt"></p>
+    </div>
+    <div class="st-gal" id="st-gal"></div>
+
+    <div class="st-cousin" id="st-cousin">
+      <div class="st-cz-top">
+        <div>
+          <h3 class="st-cz-h">다섯 달 먼저 만나는 육촌, 찰콩이</h3>
+          <p class="st-cz-meta" id="st-cz-meta">예비 아빠의 사촌누나 배 속에서 자라고 있는 딸 찰콩이의 25주 4일 입체초음파입니다.</p>
+        </div>
+        <div class="st-cz-pills">
+          <span class="st-cz-p" id="st-cz-ga"></span>
+          <span class="st-cz-p y" id="st-cz-due"></span>
+        </div>
+      </div>
+      <div class="st-cz-row" id="st-cz-row"></div>
+    </div>
+  </section>
+
+  <!-- Chapter 4: Family Food Board -->
+  <section id="st-food">
+    <div class="st-ch-head">
+      <div>
+        <span class="st-ch-k">FOOD</span>
+        <h2 class="st-ch-h">지금 잘 먹는 입덧 음식</h2>
+      </div>
+      <p class="st-ch-sub" id="st-food-d"></p>
+    </div>
+    <div class="st-food-grid">
+      <div class="st-fcol ok">
+        <h3 class="st-fcol-h">꾸준히 잘 먹어요<span class="st-fcol-n" id="st-fn1"></span></h3>
+        <p class="st-fcol-note">식사를 챙기거나 사 올 때 이 중에서 골라 주세요.</p>
+        <ul class="st-chips" id="st-fg1"></ul>
+      </div>
+      <div class="st-fcol mid">
+        <h3 class="st-fcol-h">그날 컨디션에 따라 달라요<span class="st-fcol-n" id="st-fn2"></span></h3>
+        <p class="st-fcol-note">챙겨 주시기 전에 한 번 물어봐 주세요.</p>
+        <ul class="st-chips" id="st-fg2"></ul>
+      </div>
+      <div class="st-fcol no">
+        <h3 class="st-fcol-h">요즘 먹기 힘들어요<span class="st-fcol-n" id="st-fn3"></span></h3>
+        <p class="st-fcol-note">구운 고기와 진한 국물은 잠시 피해 주세요.</p>
+        <ul class="st-chips" id="st-fg3"></ul>
+      </div>
+    </div>
+    <details class="st-more" style="margin-top:12px">
+      <summary>임신 중 피해야 할 음식 핵심만 빠르게 보기</summary>
+      <div class="st-more-b">
+        <p><b>날것은 속까지 익혀서</b>: 회, 날생선 초밥, 생굴, 게장, 육회, 반숙 달걀, 훈제 연어는 피하고 익힌 메뉴로 챙겨 주세요.</p>
+        <p><b>술과 카페인</b>: 술은 전혀 마시지 않고, 커피는 하루 한 잔(카페인 200mg 아래)까지만 괜찮습니다.</p>
+        <p><b>가공육과 생채소</b>: 햄, 소시지는 김이 날 때까지 데우고, 채소와 과일은 흐르는 물에 깨끗이 씻어 먹습니다. 팽이버섯과 새싹채소는 익혀 먹습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Chapter 5: Editorial Vertical Journey Timeline -->
+  <section id="st-journey">
+    <div class="st-ch-head">
+      <div>
+        <span class="st-ch-k">JOURNEY</span>
+        <h2 class="st-ch-h">280일의 큰 일정</h2>
+      </div>
+      <p class="st-ch-sub" id="st-j-stat"></p>
+    </div>
+    <div class="st-spine-wrap">
+      <ol class="st-spine" id="st-spine"></ol>
+    </div>
+    <details class="st-more" id="st-size-fold" style="margin-top:12px">
+      <summary>40주 동안 아기 크기를 과일로 비교해 보기</summary>
+      <div class="st-more-b">
+        <p>주수마다 아기가 보통 얼마나 큰지 크기가 비슷한 과일로 비교했습니다. 이번 주가 노란색으로 표시됩니다.</p>
+        <ul class="st-sz-grid" id="st-sz-grid"></ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- Chapter 6: Warm Footer -->
+  <footer class="st-foot">
+    <p><span id="st-tdate"></span>에 염색체 검사를 통과한 건강한 배아를 이식해 아기를 만났습니다. 아기가 크는 모습과 앞으로의 일정을 가족들과 함께 보려고 한곳에 모아 두었습니다.</p>
+    <p class="st-foot-meta">여기 적힌 날짜는 병원 진료 사정에 따라 조금씩 달라질 수 있습니다.</p>
+    <button type="button" class="st-mode-btn" id="st-to-couple-bot" style="white-space:normal;text-align:center">부부 준비 노트 열기 (전체 14개 화면)</button>
+  </footer>
+</main>
+
 <nav class="nav" id="nav" aria-label="메뉴">
   <a class="nav-logo" href="#top">시험관 임신 일정표</a>
   <div class="nav-tabs" role="tablist" aria-label="메뉴">
@@ -4783,9 +5191,195 @@ $$('.view-b').forEach(function(b){ b.addEventListener('click',function(){ setVie
 if(MQ&&MQ.addEventListener) MQ.addEventListener('change',paintTheme);
 paintTheme(); paintView();
 
-renderAll(); watchChart();
+renderAll(); renderStory(); watchChart();
 /* 사진 목록처럼 방금 그려진 제목이 있으니 차례를 한 번 더 만든다 */
 buildToc(CUR);
+
+/* === SIGNATURE RENEWAL: STORYBOOK RENDERER === */
+function renderStory(){
+  var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var g=ga(today), dEdd=days(today,EDD), surg=wk(PLAN_W), dSurg=days(today,surg);
+  $('#st-ga').textContent=(g.n<0)?'이식 전':(g.w+'주 '+g.d+'일');
+  $('#st-dday').textContent=dEdd>0?('예정일까지 D-'+dEdd):(dEdd===0?'예정일 오늘':'출산 완료');
+  $('#st-edd').textContent='예정일 '+fmt(EDD,true)+' (계획 출산 '+md(surg)+' 기준 D-'+Math.max(0,dSurg)+')';
+  $('#st-tdate').textContent=fmt(T,true);
+
+  var pct=(g.n<0)?0:Math.max(3,Math.min(100,((g.w*7+g.d)/280)*100));
+  $('#st-fill').style.width=pct.toFixed(1)+'%';
+  $('#st-tick-now').textContent=(g.n<0)?'이식 전':('지금 '+g.w+'주');
+
+  // Fruit strip inside hero
+  var fw=Math.max(4,Math.min(40,g.w||4)), fr=fruitAt(fw);
+  var fic=$('#st-fruit-ic'); fic.textContent=''; fic.appendChild(fruitIcon(fr[1],50));
+  $('#st-fruit-t').textContent='지금 아기는 '+fr[2]+'만 합니다';
+  var latestMeas=MEAS.length?MEAS[MEAS.length-1]:null;
+  var fdTxt=(fw<=13?(fr[3]?'보통 '+fr[3]+'cm':'아주 작습니다'):('키 약 '+fr[3]+'cm, 몸무게 약 '+wtS(fr[4])));
+  if(latestMeas){ var md0=pd(latestMeas.d); fdTxt+=(md0?', '+md(md0)+' 실측 '+latestMeas.v:''); }
+  $('#st-fruit-d').textContent=fdTxt;
+
+  // Featured ultrasound cover photo & lightbox hooks
+  var photoIdx=-1, videoIdx=-1;
+  alFlat.forEach(function(e,idx){
+    if(e.g==='a' && photoIdx<0 && !e.m.v) photoIdx=idx;
+    if(e.g==='a' && videoIdx<0 && e.m.v) videoIdx=idx;
+  });
+  if(photoIdx>=0){
+    var pe=alFlat[photoIdx];
+    $('#st-ph-img').src=pe.m.f;
+    $('#st-ph-title').textContent=pe.it.t;
+    $('#st-ph-tag').textContent=alDay(pe.d);
+  }
+  $('#st-bpm-t').textContent=(S.hr?S.hr+' bpm':'심장박동 확인');
+  $('#st-ph-meta').textContent=(HB?md(HB):'11월 30일')+', 아기 크기 '+(S.crl?S.crl+'cm':'확인')+'로 건강하게 뛰고 있습니다';
+  $('#st-open-photo').onclick=function(){ if(photoIdx>=0) alOpen(photoIdx); };
+  $('#st-open-video').onclick=function(){ if(videoIdx>=0) alOpen(videoIdx); };
+  $('#st-open-video').hidden=(videoIdx<0);
+
+  // Gallery strip (1 balanced card per ALBUM event, newest first; opens full lightbox with all photos/videos)
+  var gal=$('#st-gal'); gal.textContent='';
+  var pCnt=0, vCnt=0, seenEv=new Map();
+  alFlat.forEach(function(e,idx){
+    if(e.g!=='a') return;
+    if(e.m.v) vCnt++; else pCnt++;
+    var key=e.it.d+'|'+e.it.t;
+    if(!seenEv.has(key)) seenEv.set(key,{first:idx, it:e.it, d:e.d, photos:0, vid:null});
+    var rec=seenEv.get(key);
+    if(e.m.v){ rec.vid=e.m; } else { rec.photos++; }
+  });
+  seenEv.forEach(function(rec){
+    var m0=(rec.it.m||[])[0]; if(!m0) return;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='st-gal-card';
+    var iw=document.createElement('div'); iw.className='st-gal-imgw';
+    var im=document.createElement('img'); im.src=m0.th||m0.f; im.alt=m0.alt||rec.it.t; im.loading='lazy';
+    iw.appendChild(im);
+    var badgeTxt=rec.vid?('영상 '+mmss(rec.vid.dur)):(rec.photos>1?('사진 '+rec.photos+'장'):'');
+    if(badgeTxt){ var vt=document.createElement('span'); vt.className='st-gal-vtag'; vt.textContent=badgeTxt; iw.appendChild(vt); }
+    var cap=document.createElement('div'); cap.className='st-gal-cap';
+    var dt=document.createElement('span'); dt.className='st-gal-dt'; dt.textContent=alDay(rec.d)+(rec.d>=L?', '+gaS(rec.d):'');
+    var tt=document.createElement('span'); tt.className='st-gal-t'; tt.textContent=rec.it.t;
+    var nn=document.createElement('span'); nn.className='st-gal-n'; nn.textContent=rec.it.n||'';
+    cap.appendChild(dt); cap.appendChild(tt); cap.appendChild(nn);
+    btn.appendChild(iw); btn.appendChild(cap);
+    btn.addEventListener('click',function(){ alOpen(rec.first); });
+    gal.appendChild(btn);
+  });
+  $('#st-alb-cnt').textContent='사진 '+pCnt+'장, 영상 '+vCnt+'개 (누르면 크게 열립니다)';
+
+  // Cousin spotlight
+  var czRow=$('#st-cz-row'); czRow.textContent='';
+  var ce=pd(CZ.edd), cn=280-days(today,ce);
+  $('#st-cz-ga').textContent=cn<280?('찰콩이 지금 '+Math.floor(cn/7)+'주 '+(cn%7)+'일'):(ce.getFullYear()+'년 '+md(ce)+' 예정');
+  $('#st-cz-due').textContent=ce.getFullYear()+'년 '+md(ce)+' 예정';
+  alFlat.forEach(function(e,idx){
+    if(e.g!=='cz') return;
+    var b=document.createElement('button'); b.type='button'; b.className='st-cz-btn';
+    b.setAttribute('aria-label',e.m.alt||CZ.t);
+    var im=document.createElement('img'); im.src=e.m.th||e.m.f; im.alt=e.m.alt||CZ.t; im.loading='lazy';
+    b.appendChild(im);
+    if(e.m.v){ var vt=document.createElement('span'); vt.className='st-gal-vtag'; vt.textContent='영상 '+mmss(e.m.dur); b.appendChild(vt); }
+    b.addEventListener('click',function(){ alOpen(idx); });
+    czRow.appendChild(b);
+  });
+
+  // Food board
+  [['#st-fg1','#st-fn1',FOOD],['#st-fg2','#st-fn2',FOOD_MID],['#st-fg3','#st-fn3',FOOD_NO]].forEach(function(cfg){
+    var ul=$(cfg[0]); ul.textContent='';
+    $(cfg[1]).textContent=cfg[2].length+'가지';
+    cfg[2].forEach(function(item){
+      var li=document.createElement('li'); li.className='st-chip';
+      li.appendChild(fruitIcon(item[0],28));
+      li.appendChild(document.createTextNode(item[1]));
+      ul.appendChild(li);
+    });
+  });
+  var fd=pd(FOOD_D), fg=fd?ga(fd):null;
+  $('#st-food-d').textContent=fd?('마지막 기록 '+md(fd)+' ('+fg.w+'주 '+fg.d+'일)'):'';
+
+  // Vertical Journey Spine + Next Card
+  var inEnd=add(surg,4), careEnd=add(inEnd,13);
+  var R=[
+    {a:T,t:'배아 이식',w:'분당차 난임센터'},
+    (S.ys&&SC)?{a:SC,t:'아기집 확인, 임신확인서 받음',w:'분당차 난임센터'}:null,
+    {a:HB||wk(6),b:HB?null:wk(7),t:S.hr?'심장박동 확인 (1분에 '+S.hr+'번)':'심장박동 확인',w:'분당차 난임센터'},
+    GR?{a:GR,t:'난임센터 졸업 진료, 크리논 중단',w:'분당차 난임센터'}:{a:wk(9),b:wk(10),about:true,t:'난임센터 졸업',w:'분당차 난임센터'},
+    {a:new Date(2026,11,29),time:'오전 10시 10분',t:'분당제일 첫 진료, 1차 기형아 검사',w:'분당제일여성병원 한성식 원장님'},
+    {a:wk(12),t:'12주 안정기',w:'초기 고비를 완전히 지나는 날'},
+    {a:new Date(2027,1,1),b:new Date(2027,1,28),month:true,t:'새 아파트로 이사',w:'성남시 수정구 금토동'},
+    {a:surg,t:'출산 예정 (제왕절개 38주 기준)',w:'분당제일여성병원, 자연분만 예정일은 '+md(EDD)},
+    {a:inEnd,b:careEnd,t:'산후조리원 2주',w:'판교 트리니티'}
+  ].filter(Boolean);
+  var sp=$('#st-spine'); sp.textContent='';
+  var nextDone=false, doneCnt=0, leftCnt=0, nx=null;
+  R.forEach(function(r){
+    var last=r.b||r.a, li=document.createElement('li'); li.className='st-node';
+    var dt=r.month?(r.a.getFullYear()+'년 '+(r.a.getMonth()+1)+'월'):(r.b?fmtR(r.a,r.b):fmt(r.a,r.a.getFullYear()!==T.getFullYear()));
+    var tag='';
+    if(last<today){ li.classList.add('done'); tag='완료'; doneCnt++; }
+    else if(!nextDone){ li.classList.add('next'); var dl=days(today,r.a); tag=dl>0?('D-'+dl+' 다음'):'오늘'; nextDone=true; leftCnt++; nx={r:r,dt:dt,left:dl}; }
+    else { leftCnt++; }
+    var dEl=document.createElement('span'); dEl.className='st-n-dt'; dEl.textContent=dt;
+    var mEl=document.createElement('div'); mEl.className='st-n-main';
+    var tEl=document.createElement('span'); tEl.className='st-n-t'; tEl.textContent=r.t;
+    if(tag){ var tg=document.createElement('span'); tg.className='st-n-tag'; tg.textContent=tag; tEl.appendChild(tg); }
+    mEl.appendChild(tEl);
+    if(r.w){ var wEl=document.createElement('span'); wEl.className='st-n-w'; wEl.textContent=(r.time?r.time+', ':'')+r.w; mEl.appendChild(wEl); }
+    li.appendChild(dEl); li.appendChild(mEl); sp.appendChild(li);
+  });
+  $('#st-j-stat').textContent=doneCnt+'개 완료, '+leftCnt+'개 남음';
+  if(nx){
+    $('#st-next-left').textContent=nx.left>0?('D-'+nx.left+' 다음 일정'):'오늘 일정';
+    $('#st-next-date').textContent=nx.dt+(nx.r.time?' '+nx.r.time:'');
+    $('#st-next-t').textContent=nx.r.t;
+    $('#st-next-w').textContent=nx.r.w;
+  }
+
+  // 40-week fruit grid inside inline disclosure
+  var sg=$('#st-sz-grid'); sg.textContent='';
+  FRUIT.forEach(function(f){
+    var li=document.createElement('li'); if(f[0]===g.w) li.className='now';
+    var w=document.createElement('span'); w.textContent=f[0]+'주'+(f[0]===g.w?' (지금)':'');
+    var b=document.createElement('b'); b.textContent=f[2];
+    var sm=document.createElement('small'); sm.textContent=f[0]<=13?(f[3]?f[3]+'cm':'아주 작음'):(f[3]+'cm, '+wtS(f[4]));
+    li.appendChild(w); li.appendChild(fruitIcon(f[1],44)); li.appendChild(b); li.appendChild(sm);
+    sg.appendChild(li);
+  });
+}
+
+// Wire storybook controls
+$('#st-fruit-btn').addEventListener('click',function(){
+  var fd=$('#st-size-fold'); if(fd){ fd.open=true; fd.scrollIntoView({behavior:'smooth',block:'start'}); }
+});
+$('#st-to-couple').addEventListener('click',function(){ setView('all',true); window.scrollTo(0,0); });
+$('#st-to-couple-bot').addEventListener('click',function(){ setView('all',true); window.scrollTo(0,0); });
+$('#st-theme-toggle').addEventListener('click',function(){
+  var next=(themeNow()==='dark')?'light':'dark';
+  ROOT.setAttribute('data-theme',next); try{ localStorage.setItem(TKEY,next); }catch(e){} paintTheme();
+});
+// Smooth anchor scrolling for storybook links (avoid tab router hijacking #st-* anchors)
+$$('.st-nav a[href^="#st-"]').forEach(function(a){
+  a.addEventListener('click',function(ev){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t){ ev.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+// Update couple-mode toggle label so returning to storybook feels super clear
+$$('.view-b[data-view-set="family"]').forEach(function(b){ b.textContent='가족 스토리북'; });
+$$('.view-b[data-view-set="all"]').forEach(function(b){ b.textContent='부부 노트'; });
+
+var ST_MAP={album:'#st-album',cousin:'#st-cousin',food:'#st-food',hospital:'#st-care-card',care:'#st-care-card',timeline:'#st-journey',size:'#st-size-fold'};
+function stHashJump(){
+  if(viewNow()!=='family') return;
+  var h=(location.hash||'').slice(1), sel=ST_MAP[h];
+  if(!sel) return;
+  var el=document.querySelector(sel);
+  if(!el) return;
+  if(el.tagName==='DETAILS') el.open=true;
+  setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+}
+window.addEventListener('hashchange', stHashJump);
+stHashJump();
+
+
 })();
 </script>
 </body>
