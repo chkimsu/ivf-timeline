@@ -8,15 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="시험관 임신 일정표">
 <meta property="og:description" content="이식일부터 출산 예정일까지의 일정과 시기별 할 일을 한 페이지에 모았습니다.">
-<meta name="theme-color" content="#FFF9F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1D1A17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F9F8FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17161F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="임신 일정표">
-<meta name="theme-color" content="#FFF9F3">
+<meta name="theme-color" content="#F9F8FC">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23FFE3D1'/%3E%3Ccircle cx='8' cy='8' r='4.4' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='4.4' fill='none' stroke='%23E0733F' stroke-width='2' stroke-linecap='round' stroke-dasharray='9.7 27.6' transform='rotate(-90 8 8)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23EAE8FA'/%3E%3Ccircle cx='8' cy='8' r='4.4' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='4.4' fill='none' stroke='%236D68B8' stroke-width='2' stroke-linecap='round' stroke-dasharray='9.7 27.6' transform='rotate(-90 8 8)'/%3E%3C/svg%3E">
 <title>시험관 임신 일정표</title>
 <style>
 /* 레이아웃 — 크림색 바탕 위에 흰 둥근 카드를 놓는다. 화면 열네 개(홈과 항목 열세 개) 가운데 하나만 보이고 탭 다섯 개로 고른다. 모든 날짜는 이식일과 배아 일수에서 계산한다.
@@ -28,51 +28,51 @@
 :root{
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,"Roboto Mono",monospace;
   --sans:'Pretendard','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Helvetica Neue','Malgun Gothic',sans-serif;
-  --r-xl:30px;  --r-lg:24px;  --r-md:22px;  --r-pill:99px;
-  --edge:0 2px 0 var(--hair);  --float:0 2px 12px rgba(120,80,40,.07);
+  --r-xl:22px;  --r-lg:18px;  --r-md:16px;  --r-pill:99px;
+  --edge:0 1px 0 var(--hair), 0 0 0 1px var(--hair2);  --float:0 2px 12px rgba(78,74,143,.08);
   --page-w:1480px;
   /* 주의 아이콘 — 느낌표가 든 세모. 글자색으로 칠해지게 mask 로 쓴다 */
   --warn-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1.8c.6 0 1.1.3 1.4.8l7.2 12.6c.6 1.1-.2 2.4-1.4 2.4H2.8c-1.2 0-2-1.3-1.4-2.4L8.6 2.6c.3-.5.8-.8 1.4-.8zm0 4.7c-.5 0-.9.4-.9.9v4.2c0 .5.4.9.9.9s.9-.4.9-.9V7.4c0-.5-.4-.9-.9-.9zm0 7.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z'/%3E%3C/svg%3E");
 }
 :root, :root[data-theme="light"]{
-  --ground:#FFF9F3;  --card:#FFFFFF;  --sunk:#FFF4EA;
-  --ink:#33302B;  --ink2:#5E564E;  --ink3:#766C61;
-  --hair:#F3E7DA;  --hair2:#F5EBDF;
-  --a:#A8481F;  --a-bg:#FFE3D1;  --a-bd:#F3C3A6;  --a-tint:#FFEDE1;  --a-fill:#E0733F;
-  --b:#8A2846;  --b-bg:#FBE6EA;  --b-bd:#EDC2D0;
-  --c:#6F665C;  --c-bg:#F4EEE6;  --c-bd:#DDD3C6;
-  --g:#4E7252;  --g-bg:#E3EEDF;
-  --y:#8A6410;  --y-bg:#FFF1C9;
-  --uk:#9A8F84;
-  --hero:linear-gradient(140deg,#FFE0CC,#FFF0C4);
+  --ground:#F9F8FC;  --card:#FFFFFF;  --sunk:#F0EEF7;
+  --ink:#272533;  --ink2:#58546B;  --ink3:#67627B;
+  --hair:#E6E2F0;  --hair2:#EFEBF7;
+  --a:#4E4A8F;  --a-bg:#EAE8FA;  --a-bd:#C7C3ED;  --a-tint:#F4F2FC;  --a-fill:#6D68B8;
+  --b:#8F3058;  --b-bg:#FAE8F0;  --b-bd:#EBC1D4;
+  --c:#68647A;  --c-bg:#F1EFF6;  --c-bd:#D9D5E6;
+  --g:#3F6D59;  --g-bg:#E4F2EB;
+  --y:#866210;  --y-bg:#FFF3CF;
+  --uk:#918BA8;
+  --hero:linear-gradient(145deg,#EFEBF9,#FFF6DC);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --ground:#1D1A17;  --card:#292420;  --sunk:#332D27;
-    --ink:#F6EEE5;  --ink2:#D9CDC0;  --ink3:#AFA395;
-    --hair:#3D352E;  --hair2:#332C26;
-    --a:#F2A47E;  --a-bg:#4A2C1E;  --a-bd:#6B3F2A;  --a-tint:#3A251B;  --a-fill:#E0733F;
-    --b:#F08FAA;  --b-bg:#42202B;  --b-bd:#6A3040;
-    --c:#B5A99B;  --c-bg:#35302A;  --c-bd:#4A433B;
-    --g:#A7CBA9;  --g-bg:#26382A;
-    --y:#EBCB6B;  --y-bg:#3F3413;
-    --uk:#8A7F73;
-    --hero:linear-gradient(140deg,#4A2C1E,#3F3413);
+    --ground:#17161F;  --card:#21202C;  --sunk:#2B2938;
+    --ink:#F2F0FA;  --ink2:#CBC7DC;  --ink3:#9D97B3;
+    --hair:#353346;  --hair2:#2C2A3B;
+    --a:#ABA7F0;  --a-bg:#2B284D;  --a-bd:#45407A;  --a-tint:#24223F;  --a-fill:#7B76CC;
+    --b:#EB93B8;  --b-bg:#3E1E2E;  --b-bd:#65304A;
+    --c:#ACA7BF;  --c-bg:#292736;  --c-bd:#413E54;
+    --g:#8ECBB0;  --g-bg:#1F372C;
+    --y:#ECCB6F;  --y-bg:#3D3316;
+    --uk:#857F9C;
+    --hero:linear-gradient(145deg,#2A2746,#352F1E);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ground:#1D1A17;  --card:#292420;  --sunk:#332D27;
-  --ink:#F6EEE5;  --ink2:#D9CDC0;  --ink3:#AFA395;
-  --hair:#3D352E;  --hair2:#332C26;
-  --a:#F2A47E;  --a-bg:#4A2C1E;  --a-bd:#6B3F2A;  --a-tint:#3A251B;  --a-fill:#E0733F;
-  --b:#F08FAA;  --b-bg:#42202B;  --b-bd:#6A3040;
-  --c:#B5A99B;  --c-bg:#35302A;  --c-bd:#4A433B;
-  --g:#A7CBA9;  --g-bg:#26382A;
-  --y:#EBCB6B;  --y-bg:#3F3413;
-  --uk:#8A7F73;
-  --hero:linear-gradient(140deg,#4A2C1E,#3F3413);
+  --ground:#17161F;  --card:#21202C;  --sunk:#2B2938;
+  --ink:#F2F0FA;  --ink2:#CBC7DC;  --ink3:#9D97B3;
+  --hair:#353346;  --hair2:#2C2A3B;
+  --a:#ABA7F0;  --a-bg:#2B284D;  --a-bd:#45407A;  --a-tint:#24223F;  --a-fill:#7B76CC;
+  --b:#EB93B8;  --b-bg:#3E1E2E;  --b-bd:#65304A;
+  --c:#ACA7BF;  --c-bg:#292736;  --c-bd:#413E54;
+  --g:#8ECBB0;  --g-bg:#1F372C;
+  --y:#ECCB6F;  --y-bg:#3D3316;
+  --uk:#857F9C;
+  --hero:linear-gradient(145deg,#2A2746,#352F1E);
   color-scheme:dark;
 }
 /* /DESIGN-TOKENS */
@@ -94,8 +94,8 @@ h1{font-size:clamp(27px,2.6vw,38px);line-height:1.14;letter-spacing:-.032em;font
 .theme-b,.view-b{appearance:none;-webkit-appearance:none;font:inherit;font-size:14.5px;font-weight:700;line-height:1.2;color:var(--ink2);
   background:none;border:0;border-radius:var(--r-pill);padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
 .theme-b:hover,.view-b:hover{color:var(--a)}
-.theme-b[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(120,80,40,.16)}
-.view-b[aria-pressed="true"]{background:var(--a-bg);color:var(--a);font-weight:800;box-shadow:0 1px 3px rgba(120,80,40,.12)}
+.theme-b[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(78,74,143,.16)}
+.view-b[aria-pressed="true"]{background:var(--a-bg);color:var(--a);font-weight:800;box-shadow:0 1px 3px rgba(78,74,143,.14)}
 .nav-ctrls{display:none;align-items:center;gap:8px;margin-left:10px}
 .home-ctrls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .mob-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 6px}
@@ -153,7 +153,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .nav-logo,.nav-theme{display:none}
 @media(min-width:900px){.nav-ctrls{display:inline-flex}.mob-bar{display:none}}
 .nav-tabs{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;gap:2px;background:var(--card);
-  border-radius:22px 22px 0 0;box-shadow:0 -2px 12px rgba(120,80,40,.09);
+  border-radius:22px 22px 0 0;box-shadow:0 -2px 12px rgba(78,74,143,.1);
   padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 .nav-tab{appearance:none;-webkit-appearance:none;font:inherit;margin:0;border:0;background:none;cursor:pointer;flex:1 1 0;min-width:0;min-height:52px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;border-radius:14px;
@@ -261,10 +261,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .gl-list li{margin:0;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--edge);
   padding:12px 18px 12px 14px;font-size:19px;line-height:1.45}
 .gl-badge{flex:none;width:54px;height:54px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-size:19px;font-weight:800;line-height:1;letter-spacing:-.02em;background:var(--a-bg);color:var(--a)}
+  font-size:19px;font-weight:800;line-height:1;letter-spacing:-.02em;background:var(--sunk);color:var(--ink2)}
 .gl-badge small{font-size:11.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:2px}
-.gl-list li:nth-child(3n+2) .gl-badge{background:var(--y-bg);color:var(--y)}
-.gl-list li:nth-child(3n) .gl-badge{background:var(--g-bg);color:var(--g)}
 .gl-main{min-width:0;display:flex;flex-direction:column;gap:1px}
 .gl-what{font-weight:800;letter-spacing:-.015em;word-break:keep-all}
 .gl-sub{font-size:16.5px;line-height:1.5;color:var(--ink2)}
