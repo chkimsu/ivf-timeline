@@ -1129,7 +1129,7 @@ def cousin(pw, path):
     c = p.evaluate(JS_CZ)
     if (c['ga'], c['due'], c['our']) != ('지금 27주 6일', '2027년 2월 13일 예정', '지금 6주 0일'):
         fails.append('11월 20일: 찰콩이 칸이 %s' % [c['ga'], c['due'], c['our']])
-    if c['same'] != '두 분의 아기는 2027년 4월 6일에 사진 속 찰콩이와 같은 25주 4일이 됩니다.':
+    if c['same'] != '우리 아기는 2027년 4월 6일에 사진 속 찰콩이와 같은 25주 4일이 됩니다.':
         fails.append('같은 주수가 되는 날 줄이 「%s」' % c['same'])
     if len(c['imgs']) != 3 or any(not (ROOT / s).exists() for s in c['imgs']):
         fails.append('찰콩이 사진 %s' % c['imgs'])
