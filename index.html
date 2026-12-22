@@ -315,7 +315,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 @media(min-width:1100px){
   /* 셋째 줄(할 일)이 남는 높이를 받는다. 그래야 오른쪽 목록이 길어도 오늘 칸과 다음 일정 칸 사이가 벌어지지 않는다 */
   .home{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto auto 1fr;gap:16px 22px;align-items:start;
-    grid-template-areas:"today list" "next list" "quick list" "todo list" "sub sub" "meta meta"}
+    grid-template-areas:"today list" "next list" "todo list" "quick list" "sub sub" "meta meta"}
   .today{grid-area:today;padding:26px 28px}
   .today-n{font-size:clamp(48px,4.2vw,60px)}
   .today .ring{width:118px;height:118px}
@@ -1523,6 +1523,78 @@ body{font-size:15.5px;line-height:1.75;padding-left:0;padding-right:0}
   .tabp:first-of-type{break-before:auto}
   [data-level="action"],[data-level="full"]{display:block!important}
 }
+
+/* 가까운 할 일 — 홈 칸(.todoc), 모든 화면의 한 줄(.todo-strip), 전체 목록 창(.todo-dlg). 내용은 #todo 의 표에서 읽는다 */
+.todoc{background:var(--card);border-radius:var(--r-xl);box-shadow:var(--edge);padding:16px 10px 12px}
+.todoc-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 12px 8px}
+.todoc-h{margin:0;font-size:17px;line-height:1.4;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.todoc-n{font-size:13px;font-weight:600;line-height:1.4;color:var(--ink3)}
+.todo-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.todo-list[hidden]{display:none}
+.todo-list+.todo-list{margin-top:6px}
+.todo-list .todo-i{margin:0;padding:0;font-size:inherit;line-height:inherit}
+.todo-row{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;text-align:left;width:100%;margin:0;border:0;background:none;
+  display:flex;align-items:center;gap:11px;padding:7px 10px;border-radius:var(--r-md);min-height:50px}
+button.todo-row{cursor:pointer}
+button.todo-row:hover{background:var(--sunk)}
+.todo-row:focus-visible,.todo-more:focus-visible,.todo-strip:focus-visible,.todo-dlg-x:focus-visible{outline:2.5px solid var(--a);outline-offset:-2px}
+.todo-pill{flex:none;min-width:68px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.4;padding:4px 8px;border-radius:var(--r-pill);
+  background:var(--sunk);color:var(--ink2);white-space:nowrap}
+.todo-pill.soon{background:var(--y-bg);color:var(--y)}
+.todo-pill.now{background:var(--y);color:var(--card)}
+.todo-pill.late{background:var(--b-bg);color:var(--b)}
+.todo-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.todo-t{font-size:15.5px;line-height:1.4;font-weight:800;letter-spacing:-.015em;word-break:keep-all;color:var(--ink)}
+.todo-d{font-size:13px;line-height:1.45;font-weight:500;color:var(--ink2);word-break:keep-all}
+.todo-who{flex:none;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink2);padding:2px 9px;border-radius:var(--r-pill);border:1px solid var(--hair);white-space:nowrap}
+.todo-who.dc{color:var(--a);border-color:var(--a-bd);background:var(--a-tint)}
+.todo-go{flex:none;width:15px;height:15px;color:var(--ink3);transition:transform .14s ease}
+.todo-row[aria-expanded="true"] .todo-go{transform:rotate(90deg)}
+.todo-x{margin:2px 10px 10px 89px;padding:11px 14px;border-radius:var(--r-md);background:var(--sunk);font-size:14px;line-height:1.65;color:var(--ink);word-break:keep-all}
+.todo-x[hidden]{display:none}
+.todo-x ul{margin:0;padding:0 0 0 16px;list-style:disc}
+.todo-x ul li{margin:0 0 7px;padding:0;font-size:14px;line-height:1.65}
+.todo-x ul li:last-child{margin-bottom:0}
+.todo-more{appearance:none;-webkit-appearance:none;font:inherit;display:block;width:calc(100% - 20px);margin:8px 10px 0;border:0;border-radius:var(--r-pill);
+  background:var(--sunk);color:var(--a);cursor:pointer;padding:9px 12px;font-size:14px;font-weight:800;line-height:1.4;text-align:center}
+.todo-more[hidden]{display:none}
+.todo-more:hover{background:var(--a-bg)}
+@media(min-width:1100px){.todoc{grid-area:todo}}
+
+.todo-strip{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-width:0;flex:0 1 auto;max-width:520px;
+  margin:0;padding:3px 13px 3px 12px;border:1px solid var(--hair);border-radius:var(--r-pill);background:var(--card);color:var(--ink);font-size:13px;line-height:1.4}
+.todo-strip[hidden]{display:none}
+.todo-strip:hover{border-color:var(--a)}
+.todo-strip .todo-pill{min-width:0;font-size:12px;padding:3px 9px}
+.tds-k{flex:none;font-size:12px;font-weight:800;color:var(--ink3);white-space:nowrap}
+.tds-t{min-width:0;text-align:left;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tds-n{flex:none;font-size:12px;font-weight:700;color:var(--a);white-space:nowrap}
+.depth-hint{flex:1 1 0;min-width:0;text-align:right}
+
+.todo-dlg{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:var(--r-xl);box-shadow:0 24px 60px rgba(0,0,0,.28);
+  width:min(640px,calc(100% - 32px));max-width:none;max-height:82vh;overflow:hidden}
+.todo-dlg[open]{display:flex;flex-direction:column}
+.todo-dlg::backdrop{background:rgba(15,20,24,.52)}
+.todo-dlg-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 12px 20px;border-bottom:1px solid var(--hair)}
+.todo-dlg-head h2{margin:0;font-size:17px;line-height:1.4;font-weight:800;letter-spacing:-.01em}
+.todo-dlg-head .todoc-n{margin-right:auto}
+.todo-dlg-x{appearance:none;-webkit-appearance:none;font:inherit;border:1px solid var(--hair);background:var(--sunk);color:var(--ink2);padding:6px 14px;border-radius:var(--r-pill);
+  font-size:13px;font-weight:700;line-height:1.4;cursor:pointer}
+.todo-dlg .todo-list{overflow-y:auto;padding:8px 8px 14px}
+
+@media (max-width:899px){
+  body{padding-bottom:calc(74px + 54px + env(safe-area-inset-bottom,0px))!important}
+  .todoc{padding:14px 6px 10px}
+  .todo-row{gap:9px;padding:7px 8px}
+  .todo-pill{min-width:64px;padding:4px 6px}
+  .todo-x{margin-left:8px;margin-right:8px}
+  .todo-strip{position:fixed;left:8px;right:8px;bottom:calc(var(--tabs-h,61px) + 8px);z-index:119;max-width:none;min-height:44px;
+    padding:7px 14px 7px 12px;border-color:var(--a-bd);box-shadow:0 4px 16px rgba(0,0,0,.14);font-size:13.5px}
+  .tds-t{flex:1 1 auto}
+  :root[data-todo-inview] .todo-strip{display:none}
+  .todo-dlg{width:100%;margin:auto 0 0;border-radius:var(--r-xl) var(--r-xl) 0 0;max-height:86vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media print{.todo-strip{display:none!important}}
 </style>
 <script>try{var t0=localStorage.getItem('ivf-theme');if(t0==='light'||t0==='dark')document.documentElement.setAttribute('data-theme',t0);var qv=new URLSearchParams(location.search).get('view'),v0=(qv==='all'||qv==='family')?qv:localStorage.getItem('ivf-view');document.documentElement.setAttribute('data-view',v0==='family'?'family':'all');}catch(e){document.documentElement.setAttribute('data-view','all');}document.documentElement.setAttribute('data-depth','brief');</script>
 </head>
@@ -1734,7 +1806,8 @@ body{font-size:15.5px;line-height:1.75;padding-left:0;padding-right:0}
 <button aria-pressed="false" class="depth-btn" data-set-depth="full" type="button">전체 근거</button>
 </div>
 </div>
-<p class="depth-hint" id="depthHint">홈 요약입니다. 현재 주차, 다음 일정, 빠른 이동만 보여 줍니다.</p>
+<button class="todo-strip" data-only="couple" hidden="" id="todo-strip" type="button"><span class="tds-k">다음 할 일</span><span class="todo-pill" id="tds-p"></span><span class="tds-t" id="tds-t"></span><span class="tds-n" id="tds-n"></span></button>
+<p class="depth-hint" id="depthHint">홈 요약입니다. 현재 주차, 다음 일정, 가까운 할 일, 큰 일정을 보여 줍니다.</p>
 </div>
 </div></nav>
 <div class="wrap">
@@ -1768,6 +1841,12 @@ body{font-size:15.5px;line-height:1.75;padding-left:0;padding-right:0}
 <div aria-label="다음 일정" class="nextc" hidden="" id="h-next" role="group">
 <span class="nextc-left" id="h-left"></span><span class="nextc-d" id="h-nd"></span><span class="nextc-t" id="h-nt"></span><span class="nextc-w" id="h-nw"></span>
 </div>
+<section aria-labelledby="h-todo-h" class="todoc" data-only="couple" id="h-todo">
+<div class="todoc-head"><h2 class="todoc-h" id="h-todo-h">가까운 할 일</h2><span class="todoc-n" id="h-todo-n"></span></div>
+<ol class="todo-list" id="h-todo-list"></ol>
+<ol class="todo-list" hidden="" id="h-todo-rest"></ol>
+<button aria-controls="h-todo-rest" aria-expanded="false" class="todo-more" id="h-todo-more" type="button"></button>
+</section>
 <div aria-label="자주 보는 화면" class="home-quick">
 <a class="hq-a" href="#album">
 <span class="hq-ic"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 20 20"><rect height="12" rx="3" width="14" x="3" y="4"></rect><circle cx="7.5" cy="8.5" r="1.5"></circle><path d="m4 14 4-4 3 3 2-2 3 3"></path></svg></span>
@@ -1798,24 +1877,24 @@ body{font-size:15.5px;line-height:1.75;padding-left:0;padding-right:0}
 <table class="stk">
 <thead><tr><th>언제까지</th><th>할 일</th><th>누가</th></tr></thead>
 <tbody>
-<tr><td data-l="언제까지">12월 27일 밤까지</td><td data-l="할 일">입덧약(이지모닝장용정)이 12월 28일 밤 하루치가 모자랍니다<br/>• 12월 14일 졸업 진료에서 하루 2알씩 2주 치를 받아서 12월 27일 밤에 끝나고 다음 처방은 12월 29일 분당제일 첫 진료 때 받습니다<br/>• 첫 초음파 날 선생님은 입덧약을 집 근처 산부인과에서 받아도 같은 약이라고 하셨습니다</td><td data-l="누가">아내</td></tr>
-<tr><td data-l="언제까지">12월 29일(화) 전<br/>1차 기형아 검사 전</td><td data-l="할 일">아기 실손 가입 (삼성화재 다이렉트)<br/>• 12월 9일에 든 현대해상 아기 실손은 청약철회해서 지금은 아기 실손이 없습니다. 보험료가 싼 삼성화재 다이렉트 실손의료비보험에 태아로 온라인 가입합니다<br/>• 1차 기형아 검사 뒤에 가입하면 검사 결과까지 알려야 해서 그 전에 마칩니다. 청약 화면의 질문에는 하나씩 사실대로 답합니다<br/>• 가입하면서 남편 회사 보험에 가족으로 든 아기도 멈출 수 있는지와 1년을 가입한 날부터 세는지 태어난 날부터 세는지를 삼성화재 고객센터(1577-3339)에 여쭤봅니다</td><td data-l="누가">부부</td></tr>
-<tr><td data-l="언제까지">12월 29일(화)<br/>오전 10시 10분</td><td data-l="할 일">분당제일 첫 진료와 1차 기형아 검사, 한성식 원장님<br/>• 20~30분 먼저 가서 초진 상담을 받습니다<br/>• 신분증, 난임센터에서 받은 자료, 국민행복카드를 챙겨 가시면 됩니다. 니프티처럼 건강보험이 안 되는 검사비도 바우처로 낼 수 있습니다<br/>• PGT-A 검사에서 정상이 나온 배아를 이식했다는 것을 말씀드립니다. 졸업 진료에서 난임센터 선생님이 일러 주신 것입니다<br/>• NIPT도 이날 함께 받으시면 됩니다. 난임센터 선생님이 PGT-A는 염색체 수만 본 검사라서 일반 산모처럼 기형아 검사와 NIPT를 다 받아야 한다고 11월 30일과 12월 14일에 거듭 말씀하셨습니다<br/>• 입덧약을 다시 처방받습니다<br/>• 「처음 고른 원장님이 분만까지 맡는지」를 여쭤봅니다<br/>• 분당제일로 옮긴 산모 후기로는 정밀 초음파를 본 뒤 진료실에서 상담하고 그날 피를 뽑습니다. 니프티를 받으면 2차 검사 대신 15~19주에 신경관 결손 피검사만 따로 한다는 후기도 있으니 맞는지 여쭤보시면 됩니다</td><td data-l="누가">부부</td></tr>
-<tr><td data-l="언제까지">2027년 1월 4일(월)<br/>오전 9시</td><td data-l="할 일">수원시 임신부 가사지원 서비스 신청<br/>• 집안일을 맡기는 가사서비스 비용을 1인당 20만 원까지 돌려받습니다. 신청은 1월 31일까지인데 접수순 800명이라서 첫날 하시는 것이 좋습니다<br/>• 승인을 받은 뒤에 서비스를 쓰고 먼저 결제한 다음 정산을 신청합니다. 신청과 정산은 <a href="https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-01/welfare14-01-21.jsp">수원시 안내 페이지</a> 아래쪽에서 합니다<br/>• 수원에 사는 임신부만 받을 수 있어서 2월에 전입하기 전에 서비스 이용과 정산까지 마치는 편이 안전합니다<br/>• 안내 페이지에 연도가 적혀 있지 않으니 2027년 신청 날짜가 맞는지와 이사한 뒤에도 정산되는지를 먼저 전화(031-5191-3579)로 여쭤봅니다</td><td data-l="누가">부부</td></tr>
-<tr><td data-l="언제까지"><span class="dd" data-k="W16"></span>부터</td><td data-l="할 일">철분제를 드시기 시작합니다<br/>• 보건소 철분제는 받지 않았기 때문에 이 무렵 진료 때 병원에 여쭤보고 처방받거나 사시면 됩니다</td><td data-l="누가">아내</td></tr>
-<tr><td data-l="언제까지">2027년 2월 전입 뒤</td><td data-l="할 일">수정구보건소에 임산부로 다시 등록하고 성남시 자동차 표지를 새로 받습니다<br/>• 등록하실 때 산후도우미 바우처의 2027년 판정표와 아내 출산휴가를 판정에서 어떻게 보는지도 여쭤보시면 됩니다</td><td data-l="누가">등록은 아내<br/>• 표지는 남편이 받아도 됩니다</td></tr>
-<tr><td data-l="언제까지">수술 날짜가 잡히면<br/>2027년 6월쯤</td><td data-l="할 일">케이맘산후도우미에 수술 날짜를 알려 시작일을 맞춥니다<br/>• 12월 12일에 예약 양식을 회신하고 예약금을 넣어 예약했습니다. 요청한 관리사님은 임정순, 이영주, 이은혜, 오효정 관리사님 순서입니다<br/>• 케이맘은 지정 예약을 받지 않아서 네 분 가운데 일정이 맞는 분이 오시고, 네 분 모두 어려우면 경력이 오래되고 중간에 바뀐 적이 없는 관리사님을 보내 달라고 부탁했습니다<br/>• 시작일은 7월 마지막 주로 말씀드렸고 일정표 계획으로는 <span id="hp-s2"></span>에 시작합니다<br/>• 출산한 뒤에는 조리원에서 한 번 더 연락해 달라고 했습니다<br/>• 관리사님별 후기와 통화에서 들은 말은 <a href="#helper-call">산후도우미</a> 화면에 있습니다</td><td data-l="누가">부부</td></tr>
-<tr><td data-l="언제까지">2027년 6월 3일 전</td><td data-l="할 일">회사 경조사 담당에게 아직 묻지 않은 네 가지를 묻습니다</td><td data-l="누가">남편</td></tr>
-<tr><td data-l="언제까지">2027년 7월 출산 뒤<br/>출생신고할 때</td><td data-l="할 일">경기도 산후조리비 50만 원 신청<br/>• 지역화폐로 받습니다. 주민센터나 정부24에서 출생신고와 함께 「행복출산 원스톱」으로 신청하시면 됩니다<br/>• 그때 못 하더라도 아기가 태어난 지 12개월 안에 신청하시면 됩니다<br/>• 출산일과 신청일에 경기도에 살고 있으면 되기 때문에 2월에 성남으로 이사해도 받을 수 있습니다</td><td data-l="누가">부부</td></tr>
-<tr><td data-l="언제까지">2027년 12월 무렵<br/>실손 가입 1년 뒤</td><td data-l="할 일">아기 실손 중지 신청<br/>• 12월에 삼성화재 다이렉트로 드는 아기 실손을 1년 동안 낸 뒤 멈추는 신청입니다<br/>• 남편 회사 보험에 가족으로 든 아기도 멈출 수 있는지와 1년을 가입한 날부터 세는지 태어난 날부터 세는지는 가입할 때 삼성화재 고객센터(1577-3339)에 여쭤봅니다. 태어난 날부터 센다면 2028년 7월에 신청하시면 됩니다<br/>• 멈춘 뒤에는 어린이종합 보험료(약 12만 6천 원)만 내다가 퇴사로 남편 회사 보험이 끝나면 그날부터 1개월 안에 다시 켜는 신청(재개)을 하셔야 심사 없이 이어집니다</td><td data-l="누가">부부</td></tr>
+<tr data-due="2026-12-27" data-short="입덧약 하루치 챙기기"><td data-l="언제까지">12월 27일 밤까지</td><td data-l="할 일">입덧약(이지모닝장용정)이 12월 28일 밤 하루치가 모자랍니다<br/>• 12월 14일 졸업 진료에서 하루 2알씩 2주 치를 받아서 12월 27일 밤에 끝나고 다음 처방은 12월 29일 분당제일 첫 진료 때 받습니다<br/>• 첫 초음파 날 선생님은 입덧약을 집 근처 산부인과에서 받아도 같은 약이라고 하셨습니다</td><td data-l="누가">아내</td></tr>
+<tr data-due="2026-12-28" data-short="아기 실손 가입"><td data-l="언제까지">12월 29일(화) 전<br/>1차 기형아 검사 전</td><td data-l="할 일">아기 실손 가입 (삼성화재 다이렉트)<br/>• 12월 9일에 든 현대해상 아기 실손은 청약철회해서 지금은 아기 실손이 없습니다. 보험료가 싼 삼성화재 다이렉트 실손의료비보험에 태아로 온라인 가입합니다<br/>• 1차 기형아 검사 뒤에 가입하면 검사 결과까지 알려야 해서 그 전에 마칩니다. 청약 화면의 질문에는 하나씩 사실대로 답합니다<br/>• 가입하면서 남편 회사 보험에 가족으로 든 아기도 멈출 수 있는지와 1년을 가입한 날부터 세는지 태어난 날부터 세는지를 삼성화재 고객센터(1577-3339)에 여쭤봅니다</td><td data-l="누가">부부</td></tr>
+<tr data-due="2026-12-29" data-short="분당제일 첫 진료, 1차 기형아 검사"><td data-l="언제까지">12월 29일(화)<br/>오전 10시 10분</td><td data-l="할 일">분당제일 첫 진료와 1차 기형아 검사, 한성식 원장님<br/>• 20~30분 먼저 가서 초진 상담을 받습니다<br/>• 신분증, 난임센터에서 받은 자료, 국민행복카드를 챙겨 가시면 됩니다. 니프티처럼 건강보험이 안 되는 검사비도 바우처로 낼 수 있습니다<br/>• PGT-A 검사에서 정상이 나온 배아를 이식했다는 것을 말씀드립니다. 졸업 진료에서 난임센터 선생님이 일러 주신 것입니다<br/>• NIPT도 이날 함께 받으시면 됩니다. 난임센터 선생님이 PGT-A는 염색체 수만 본 검사라서 일반 산모처럼 기형아 검사와 NIPT를 다 받아야 한다고 11월 30일과 12월 14일에 거듭 말씀하셨습니다<br/>• 입덧약을 다시 처방받습니다<br/>• 「처음 고른 원장님이 분만까지 맡는지」를 여쭤봅니다<br/>• 분당제일로 옮긴 산모 후기로는 정밀 초음파를 본 뒤 진료실에서 상담하고 그날 피를 뽑습니다. 니프티를 받으면 2차 검사 대신 15~19주에 신경관 결손 피검사만 따로 한다는 후기도 있으니 맞는지 여쭤보시면 됩니다</td><td data-l="누가">부부</td></tr>
+<tr data-due="2027-01-04" data-short="수원시 가사지원 신청"><td data-l="언제까지">2027년 1월 4일(월)<br/>오전 9시</td><td data-l="할 일">수원시 임신부 가사지원 서비스 신청<br/>• 집안일을 맡기는 가사서비스 비용을 1인당 20만 원까지 돌려받습니다. 신청은 1월 31일까지인데 접수순 800명이라서 첫날 하시는 것이 좋습니다<br/>• 승인을 받은 뒤에 서비스를 쓰고 먼저 결제한 다음 정산을 신청합니다. 신청과 정산은 <a href="https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-01/welfare14-01-21.jsp">수원시 안내 페이지</a> 아래쪽에서 합니다<br/>• 수원에 사는 임신부만 받을 수 있어서 2월에 전입하기 전에 서비스 이용과 정산까지 마치는 편이 안전합니다<br/>• 안내 페이지에 연도가 적혀 있지 않으니 2027년 신청 날짜가 맞는지와 이사한 뒤에도 정산되는지를 먼저 전화(031-5191-3579)로 여쭤봅니다</td><td data-l="누가">부부</td></tr>
+<tr data-due="2027-01-29" data-short="철분제 먹기 시작"><td data-l="언제까지"><span class="dd" data-k="W16"></span>부터</td><td data-l="할 일">철분제를 드시기 시작합니다<br/>• 보건소 철분제는 받지 않았기 때문에 이 무렵 진료 때 병원에 여쭤보고 처방받거나 사시면 됩니다</td><td data-l="누가">아내</td></tr>
+<tr data-due="2027-02-01" data-when="2월" data-who="아내" data-short="수정구보건소 임산부 등록, 자동차 표지"><td data-l="언제까지">2027년 2월 전입 뒤</td><td data-l="할 일">수정구보건소에 임산부로 다시 등록하고 성남시 자동차 표지를 새로 받습니다<br/>• 등록하실 때 산후도우미 바우처의 2027년 판정표와 아내 출산휴가를 판정에서 어떻게 보는지도 여쭤보시면 됩니다</td><td data-l="누가">등록은 아내<br/>• 표지는 남편이 받아도 됩니다</td></tr>
+<tr data-due="2027-06-01" data-when="6월쯤" data-short="케이맘에 수술 날짜 알리기"><td data-l="언제까지">수술 날짜가 잡히면<br/>2027년 6월쯤</td><td data-l="할 일">케이맘산후도우미에 수술 날짜를 알려 시작일을 맞춥니다<br/>• 12월 12일에 예약 양식을 회신하고 예약금을 넣어 예약했습니다. 요청한 관리사님은 임정순, 이영주, 이은혜, 오효정 관리사님 순서입니다<br/>• 케이맘은 지정 예약을 받지 않아서 네 분 가운데 일정이 맞는 분이 오시고, 네 분 모두 어려우면 경력이 오래되고 중간에 바뀐 적이 없는 관리사님을 보내 달라고 부탁했습니다<br/>• 시작일은 7월 마지막 주로 말씀드렸고 일정표 계획으로는 <span id="hp-s2"></span>에 시작합니다<br/>• 출산한 뒤에는 조리원에서 한 번 더 연락해 달라고 했습니다<br/>• 관리사님별 후기와 통화에서 들은 말은 <a href="#helper-call">산후도우미</a> 화면에 있습니다</td><td data-l="누가">부부</td></tr>
+<tr data-due="2027-06-02" data-short="회사 경조사 담당에게 4가지 묻기"><td data-l="언제까지">2027년 6월 3일 전</td><td data-l="할 일">회사 경조사 담당에게 아직 묻지 않은 네 가지를 묻습니다</td><td data-l="누가">남편</td></tr>
+<tr data-due="2027-07-02" data-when="7월"><td data-l="언제까지">2027년 7월 출산 뒤<br/>출생신고할 때</td><td data-l="할 일">경기도 산후조리비 50만 원 신청<br/>• 지역화폐로 받습니다. 주민센터나 정부24에서 출생신고와 함께 「행복출산 원스톱」으로 신청하시면 됩니다<br/>• 그때 못 하더라도 아기가 태어난 지 12개월 안에 신청하시면 됩니다<br/>• 출산일과 신청일에 경기도에 살고 있으면 되기 때문에 2월에 성남으로 이사해도 받을 수 있습니다</td><td data-l="누가">부부</td></tr>
+<tr data-due="2027-12-09" data-when="1년 뒤"><td data-l="언제까지">2027년 12월 무렵<br/>실손 가입 1년 뒤</td><td data-l="할 일">아기 실손 중지 신청<br/>• 12월에 삼성화재 다이렉트로 드는 아기 실손을 1년 동안 낸 뒤 멈추는 신청입니다<br/>• 남편 회사 보험에 가족으로 든 아기도 멈출 수 있는지와 1년을 가입한 날부터 세는지 태어난 날부터 세는지는 가입할 때 삼성화재 고객센터(1577-3339)에 여쭤봅니다. 태어난 날부터 센다면 2028년 7월에 신청하시면 됩니다<br/>• 멈춘 뒤에는 어린이종합 보험료(약 12만 6천 원)만 내다가 퇴사로 남편 회사 보험이 끝나면 그날부터 1개월 안에 다시 켜는 신청(재개)을 하셔야 심사 없이 이어집니다</td><td data-l="누가">부부</td></tr>
 </tbody>
 </table>
 <h3>정할 일</h3>
 <table class="stk">
 <thead><tr><th>언제</th><th>정할 것</th><th>어떻게</th></tr></thead>
 <tbody>
-<tr><td data-l="언제">12월 29일 첫 진료 때</td><td data-l="정할 것">수술일을 38주로 할지 39주로 할지</td><td data-l="어떻게">수술일을 언제 정해 주는지 여쭤보고 수술일이 정해지면 트리니티에 입소일(수술 4일 뒤)을 알립니다</td></tr>
-<tr><td data-l="언제">2027년 상반기</td><td data-l="정할 것">어린이집 후보 3곳</td><td data-l="어떻게">아이사랑포털에서 금토동과 시흥동 일대의 어린이집을 살펴보고 고릅니다. 대기 신청은 출생신고 하는 날에 합니다</td></tr>
+<tr data-due="2026-12-29" data-short="수술일을 38주와 39주 가운데 정하기"><td data-l="언제">12월 29일 첫 진료 때</td><td data-l="정할 것">수술일을 38주로 할지 39주로 할지</td><td data-l="어떻게">수술일을 언제 정해 주는지 여쭤보고 수술일이 정해지면 트리니티에 입소일(수술 4일 뒤)을 알립니다</td></tr>
+<tr data-due="2027-06-30" data-when="상반기" data-short="어린이집 후보 3곳 고르기"><td data-l="언제">2027년 상반기</td><td data-l="정할 것">어린이집 후보 3곳</td><td data-l="어떻게">아이사랑포털에서 금토동과 시흥동 일대의 어린이집을 살펴보고 고릅니다. 대기 신청은 출생신고 하는 날에 합니다</td></tr>
 </tbody>
 </table>
 </div>
@@ -5866,8 +5945,8 @@ stHashJump();
   };
   var HINTS = {
     top:{
-      brief:'홈 요약입니다. 현재 주차, 다음 일정, 빠른 이동, 큰 일정만 보여 줍니다.',
-      action:'실행용 모드입니다. 앞으로 할 일 7가지와 정할 일 2가지가 열렸습니다.',
+      brief:'홈 요약입니다. 현재 주차, 다음 일정, 가까운 할 일, 큰 일정을 보여 줍니다.',
+      action:'실행용 모드입니다. 앞으로 할 일과 정할 일을 적은 자세한 표가 열렸습니다.',
       full:'전체 근거 모드입니다. 이 페이지의 기록 기준과 안내 메모까지 표시됩니다.'
     },
     timeline:{
@@ -6088,7 +6167,7 @@ stHashJump();
       var nodes = p.querySelectorAll('.layer-band, .sub-band, .doc-card, .picked, .callout, .med, .step, tr, li');
       var seen = new Set();
       [].forEach.call(nodes, function(el){
-        if(el.closest('.ch-peek') || el.closest('.doc-chips') || el.closest('.home-head')) return;
+        if(el.closest('.ch-peek') || el.closest('.doc-chips') || el.closest('.home-head') || el.closest('.todoc')) return;
         var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
         if(text.length < 8) return;
         // Skip mega wrapper bands when finer children exist, except capture their heading
@@ -6204,6 +6283,112 @@ stHashJump();
   setDepth((saved === 'brief' || saved === 'action' || saved === 'full') ? saved : 'brief', false);
 })();
 
+})();
+</script>
+<dialog aria-labelledby="todo-dlg-h" class="todo-dlg" id="todo-dlg">
+<div class="todo-dlg-head"><h2 id="todo-dlg-h">할 일과 정할 일</h2><span class="todoc-n" id="todo-dlg-n"></span><button class="todo-dlg-x" id="todo-dlg-x" type="button">닫기</button></div>
+<ol class="todo-list" id="todo-dlg-list"></ol>
+</dialog>
+<script>
+/* 가까운 할 일 — #todo 의 「할 일」, 「정할 일」 표를 읽어 홈 칸, 모든 화면의 한 줄, 전체 목록 창을 그린다.
+   표의 줄(tr)에 적는 것: data-due(정렬과 남은 날 계산에 쓰는 날짜), data-short(한 줄 제목, 없으면 할 일 칸의 첫 줄),
+   data-when(날짜가 아직 없는 줄에 남은 날 대신 보일 말), data-who(누가 칸이 길 때 줄여 보일 말). data-due 가 없는 줄은 목록에 나오지 않는다 */
+(function(){
+  var band=document.getElementById('todo'), card=document.getElementById('h-todo'); if(!band||!card) return;
+  var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var GO='<svg aria-hidden="true" class="todo-go" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 20 20"><path d="m7.5 4 6 6-6 6"></path></svg>';
+  function byId(i){ return document.getElementById(i); }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function pd(v){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||''); return m?new Date(+m[1],+m[2]-1,+m[3]):null; }
+  function parts(td){ return td?td.innerHTML.split(/<br\s*\/?>/i).map(function(x){ return x.replace(/^\s*•\s*/,'').trim(); }).filter(Boolean):[]; }
+  function plain(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent.replace(/\s+/g,' ').trim(); }
+  function read(){
+    var items=[];
+    [].forEach.call(band.querySelectorAll('table'),function(tb,ti){
+      [].forEach.call(tb.tBodies[0].rows,function(tr){
+        var due=pd(tr.getAttribute('data-due')); if(!due) return;
+        var c=tr.cells, when=parts(c[0]), what=parts(c[1]), last=parts(c[2]), decide=ti===1;
+        var full=plain(what[0]||''), short=tr.getAttribute('data-short')||full;
+        var more=decide?last:what.slice(1).concat(last.slice(1));
+        if(short!==full) more=[what[0]].concat(more);
+        items.push({due:due,left:Math.round((due-today)/864e5),when:tr.getAttribute('data-when')||'',t:short,d:when.map(plain).join(', '),
+          more:more,who:decide?'정할 일':(tr.getAttribute('data-who')||plain(last[0]||'')),decide:decide,n:items.length});
+      });
+    });
+    return items.sort(function(a,b){ return (a.due-b.due)||(a.n-b.n); });
+  }
+  function pill(it){
+    if(it.when) return [it.when,''];
+    if(it.left<0) return ['지남','late'];
+    if(it.left===0) return ['오늘','now'];
+    if(it.left>60) return [((it.due.getFullYear()>today.getFullYear()&&it.due.getMonth()>=today.getMonth())?String(it.due.getFullYear()).slice(2)+'년 ':'')+(it.due.getMonth()+1)+'월',''];
+    return [it.left+'일 남음',it.left<=7?'soon':''];
+  }
+  var seq=0;
+  function row(it){
+    var li=el('li','todo-i'), p=pill(it), has=it.more.length>0, b=el(has?'button':'div','todo-row');
+    b.appendChild(el('span','todo-pill'+(p[1]?' '+p[1]:''),p[0]));
+    var m=el('span','todo-main'); m.appendChild(el('b','todo-t',it.t)); m.appendChild(el('small','todo-d',it.d)); b.appendChild(m);
+    if(it.who) b.appendChild(el('span','todo-who'+(it.decide?' dc':''),it.who));
+    li.appendChild(b);
+    if(has){
+      var box=el('div','todo-x'), ul=el('ul');
+      it.more.forEach(function(h){ var x=el('li'); x.innerHTML=h; ul.appendChild(x); });
+      [].forEach.call(ul.querySelectorAll('[id]'),function(x){ x.removeAttribute('id'); });
+      box.id='todo-x'+(++seq); box.hidden=true; box.appendChild(ul);
+      b.type='button'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls',box.id);
+      b.insertAdjacentHTML('beforeend',GO);
+      b.addEventListener('click',function(){ var o=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',o?'false':'true'); box.hidden=o; });
+      li.appendChild(box);
+    }
+    return li;
+  }
+  function fill(ol,list){ ol.textContent=''; list.forEach(function(it){ ol.appendChild(row(it)); }); }
+
+  var items=read(); if(!items.length){ card.hidden=true; return; }
+  var todoN=items.filter(function(i){ return !i.decide; }).length, decN=items.length-todoN;
+  var total='할 일 '+todoN+'가지'+(decN?', 정할 일 '+decN+'가지':'');
+  /* 홈 칸 — 30일 안에 할 일을 보여 준다. 적어도 3줄, 많아도 6줄 */
+  var near=items.filter(function(i){ return i.left<=30; }).length, n=Math.min(items.length,Math.max(3,Math.min(6,near))), rest=items.length-n;
+  byId('h-todo-n').textContent=total;
+  fill(byId('h-todo-list'),items.slice(0,n));
+  var restOl=byId('h-todo-rest'), moreB=byId('h-todo-more');
+  if(rest>0){
+    fill(restOl,items.slice(n)); moreB.textContent='나머지 '+rest+'가지 펼치기';
+    moreB.addEventListener('click',function(){
+      var o=moreB.getAttribute('aria-expanded')==='true';
+      moreB.setAttribute('aria-expanded',o?'false':'true'); restOl.hidden=o;
+      moreB.textContent=o?('나머지 '+rest+'가지 펼치기'):'가까운 것만 보기';
+    });
+  } else moreB.hidden=true;
+
+  /* 모든 화면의 한 줄과 전체 목록 창 */
+  var strip=byId('todo-strip'), dlg=byId('todo-dlg');
+  if(strip){
+    var p=pill(items[0]), pl=byId('tds-p');
+    pl.textContent=p[0]; pl.className='todo-pill'+(p[1]?' '+p[1]:'');
+    byId('tds-t').textContent=items[0].t;
+    byId('tds-n').textContent=items.length>1?('외 '+(items.length-1)+'가지'):'';
+    strip.hidden=false;
+    strip.addEventListener('click',function(){
+      if(!dlg||!dlg.showModal){ location.hash='#todo'; return; }
+      byId('todo-dlg-n').textContent=total; fill(byId('todo-dlg-list'),read()); dlg.showModal();
+    });
+  }
+  if(dlg){
+    byId('todo-dlg-x').addEventListener('click',function(){ dlg.close(); });
+    dlg.addEventListener('click',function(ev){ if(ev.target===dlg||(ev.target.closest&&ev.target.closest('a'))) dlg.close(); });
+  }
+  /* 휴대폰 — 한 줄은 아래 탭 바로 위에 뜬다. 홈 칸이 화면에 보이는 동안에는 숨긴다 */
+  var tabs=document.querySelector('.nav-tabs');
+  function measure(){ if(tabs) document.documentElement.style.setProperty('--tabs-h',tabs.offsetHeight+'px'); }
+  measure(); window.addEventListener('resize',measure);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting) document.documentElement.setAttribute('data-todo-inview','');
+      else document.documentElement.removeAttribute('data-todo-inview');
+    }); },{threshold:0.15}).observe(card);
+  }
 })();
 </script>
 </body>
